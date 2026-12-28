@@ -1,0 +1,6 @@
+*.app/
+*.dmg
+__pycache__/
+.runtime/
+Studio Data/
+.DS_Store
