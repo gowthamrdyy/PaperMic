@@ -255,3 +255,6 @@ h1{font-size:clamp(28px,7.8vw,40px);letter-spacing:-1.2px}
 #banner:after{background:linear-gradient(90deg,#fff1d8 0%,#ffedcc 49%,#ffedccaa 55%,#ffedcc00 66%)}
 @media(max-width:760px){#banner .art{left:46%;background-position:50% 30%}#banner:after{background:linear-gradient(90deg,#fff1d8,#ffedcc 46%,#ffedcc00 65%)}}
 @media(max-width:480px){#banner .art{left:48%;background-size:125% auto;background-position:50% 32%}#banner:after{background:linear-gradient(90deg,#fff1d8,#ffedcc 48%,#ffedcc00 62%)}}
+#banner .art{left:54%;background-position:50% 33%}
+#banner:after{background:linear-gradient(90deg,#fff1d8,#ffedcc 54%,#ffedcc00 68%)}
+@media(max-width:760px){#banner .art{left:48%;background-position:50% 36%}#banner:after{background:linear-gradient(90deg,#fff1d8,#ffedcc 48%,#ffedcc00 63%)}}
