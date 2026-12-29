@@ -119,7 +119,7 @@ async function record(){
  const start=$('[data-action="start"]');start.disabled=true;
  let stream;
  try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}})}
- catch{start.disabled=false;throw Error('Allow microphone access in your browser and macOS, or upload a recording.')}
+ catch{start.disabled=false;throw Error('Allow microphone access in your browser and system settings, or upload a recording.')}
  if(!modal.open||!start.isConnected){stream.getTracks().forEach(t=>t.stop());return}
  try{
   const rec=new MediaRecorder(stream),chunks=[],ctx=new AudioContext(),node=ctx.createAnalyser();
@@ -149,14 +149,14 @@ function pick(){
 }
 function saveDialog(){
  show('Save voice',`<label>Voice name<input type="text" maxlength="60" id="voiceName" value="${esc(state.reference.name.replace(/\.[^.]+$/,''))}"></label>
- <label>Words in the recording <small>Optional</small><input type="text" id="voiceScript" maxlength="600" value="${esc($('#transcript').value)}"></label><p>Only save your own voice or a voice you have permission to use. This recording stays on this Mac.</p>${action('save-confirm','Save voice','Save','primary')}`);
+ <label>Words in the recording <small>Optional</small><input type="text" id="voiceScript" maxlength="600" value="${esc($('#transcript').value)}"></label><p>Only save your own voice or a voice you have permission to use. This recording stays on this computer.</p>${action('save-confirm','Save voice','Save','primary')}`);
  $('#voiceName').select()
 }
 async function saveVoice(button){
  const name=$('#voiceName').value.trim();if(!name)return toast('Enter a name for this voice.');
  const data=new FormData();data.set('sample',state.reference.blob);data.set('name',name);data.set('transcript',$('#voiceScript').value.trim());
  button.disabled=true;
- try{const v=await api('voices',{method:'POST',body:data});closeModal();selectVoice(v);await refresh();toast('Voice saved on this Mac.')}
+ try{const v=await api('voices',{method:'POST',body:data});closeModal();selectVoice(v);await refresh();toast('Voice saved on this computer.')}
  finally{button.disabled=false}
 }
 function selectVoice(v){
@@ -325,7 +325,7 @@ document.addEventListener('click',async e=>{
  case 'save':saveDialog();break;
  case 'save-confirm':await saveVoice(b);break;
  case 'select-voice':selectVoice(state.profiles.find(v=>v.id===id));break;
- case 'delete':show(kind==='voices'?'Delete this voice?':'Delete this recording?',`<p>${kind==='voices'?'This removes the saved voice sample. Your finished audio will stay in the library.':'Both WAV and MP3 will be removed from this Mac.'}</p><div class="row">${action('close','Keep',null,'btn')}${action('delete-confirm','Delete','Trash2','btn warning',`data-id="${id}" data-kind="${kind}"`)}</div>`);break;
+ case 'delete':show(kind==='voices'?'Delete this voice?':'Delete this recording?',`<p>${kind==='voices'?'This removes the saved voice sample. Your finished audio will stay in the library.':'Both WAV and MP3 will be removed from this computer.'}</p><div class="row">${action('close','Keep',null,'btn')}${action('delete-confirm','Delete','Trash2','btn warning',`data-id="${id}" data-kind="${kind}"`)}</div>`);break;
  case 'delete-confirm':await api(kind+'/'+id,{method:'DELETE'});closeModal();if(state.reference?.id===id)updateClip('reference',null);if(state.job?.id===id)dismiss();await refresh();break;
  case 'example':$('#script').value=examples[state.lang];$('#script').dispatchEvent(new Event('input',{bubbles:true}));$('#script').focus();break;
  case 'mix':$('#adjustments').hidden=!$('#adjustments').hidden;b.setAttribute('aria-expanded',String(!$('#adjustments').hidden));break;

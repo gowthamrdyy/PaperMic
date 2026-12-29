@@ -4,7 +4,7 @@
   <p><strong>One voice sample. A song, a story, or a new vocal take.</strong></p>
   <p>తెలుగు · தமிழ் · മലയാളം · English</p>
   <p><a href="https://padutha-theyaga.vercel.app"><strong>Visit the studio</strong></a> · <a href="https://github.com/gowthamrdyy/padutha-theyaga/releases/latest/download/Padutha-Theyaga-arm64.dmg"><strong>Download for Mac</strong></a> · <a href="https://github.com/gowthamrdyy/padutha-theyaga/releases/latest">Release notes & checksums</a></p>
-  <p>Apple Silicon · macOS 14+ · Local audio processing</p>
+  <p>Apple Silicon · macOS 14+ · Windows x64 preview</p>
 </div>
 
 ![Song cover workspace with a source track on the left and your voice on the right](docs/studio.png)
@@ -17,7 +17,11 @@
 | **Text to speech** | A script and a short recording | Choose Telugu, Tamil, Malayalam or English to narrate the script in your voice. |
 | **Voice changer** | A solo vocal or spoken recording | Convert the voice directly. A clean recording with little room echo works best. |
 
-## From download to first take
+## Windows x64 preview
+
+[Download the Windows ZIP](https://github.com/gowthamrdyy/padutha-theyaga/releases/download/v1.0.5/Padutha-Theyaga-Windows-x64.zip) · [Windows setup](WINDOWS.md). Requires Python 3.12 x64. This CPU preview launches in your browser. Windows runtime testing is pending.
+
+## Mac setup and first take
 
 1. Download the DMG and the matching `SHA256SUMS.txt` from the [same release](https://github.com/gowthamrdyy/padutha-theyaga/releases/latest). With both in Downloads, run `cd ~/Downloads && shasum -a 256 -c SHA256SUMS.txt`. Look for **OK**.
 2. Open the disk image and drag **Padutha Theyaga** into **Applications**. The app is locally signed and has no Apple notarization. macOS may block launch. Only proceed if you trust the source.
@@ -43,7 +47,7 @@ Select **Text to speech**, choose **Telugu** and try this line.
 
 > నమస్కారం! నా గొంతుతో నా మొదటి కథను మీకు వినిపిస్తున్నాను.
 
-For a closer match, include a transcript of the words in your reference recording. Use native script for the new narration.
+For Telugu, use a clean 5–10 second Telugu sample and include an exact transcript of the words in your reference recording. Use native script for the new narration.
 
 ![Speech workspace and generation controls](docs/speech.png)
 </details>

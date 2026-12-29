@@ -1,6 +1,6 @@
 """On-device inference worker. One worker per job keeps idle memory low."""
 from pathlib import Path
-import json,os,sys,gc,math,traceback,subprocess
+import re,unicodedata,json,os,sys,gc,math,traceback,subprocess
 from paths import MODELS as M,RUNTIME,TUNING,FFMPEG
 sys.path.insert(0,str(RUNTIME/'thirdparty'))
 os.environ.setdefault('HF_HUB_OFFLINE','1')
@@ -179,9 +179,9 @@ def change(source,ref,settings,device=DEVICE):
 def speak(ref,settings,device=DEVICE):
     progress(9,'Loading OmniVoice')
     from omnivoice import OmniVoice
-    model=OmniVoice.from_pretrained(str(M/'speech'),device_map=device,dtype=torch.float16 if device=='mps' else torch.float32,asr_model_name=str(M/'whisper'),asr_device='cpu')
+    model=OmniVoice.from_pretrained(str(M/'speech'),device_map=device,dtype=torch.float32 if settings['language'] in ('te','auto') or device!='mps' else torch.float16,asr_model_name=str(M/'whisper'),asr_device='cpu')
     text=settings.get('transcript') or None
-    progress(29,'Reading your voice sample' if text else 'Transcribing your sample on this Mac')
+    progress(29,'Reading your voice sample' if text else 'Transcribing your sample on this computer')
     prompt=model.create_voice_clone_prompt(ref_audio=str(ref),ref_text=text)
     if not str(prompt.ref_text).strip():raise AudioProblem('Please enter the words from the recording under Your voice.')
     model._asr_pipe=None
@@ -189,7 +189,28 @@ def speak(ref,settings,device=DEVICE):
     progress(49,'Generating speech in your voice')
     language=settings['language']
     steps={'draft':12,'standard':24,'high':36}[settings['quality']]
-    result=model.generate(text=settings['text'],language=None if language=='auto' else language,voice_clone_prompt=prompt,speed=settings['speed'],num_step=steps)[0]
+    script=unicodedata.normalize('NFC',settings['text']).strip()
+    telugu=language=='te' or (language=='auto' and re.search(r'[ఀ-౿]',script))
+    if telugu and re.search(r'[ఀ-౿]',script):
+        parts=[]
+        for phrase in re.split(r'(?<=[.!?।])\s+|[\r\n]+',script):
+            if not phrase.strip():continue
+            if parts and len(parts[-1])<14 and len(parts[-1])+len(phrase)<80:
+                parts[-1]+=' '+phrase.strip()
+            else:parts.append(phrase.strip())
+        audio=[]
+        for i,phrase in enumerate(parts):
+            progress(49+43*i/len(parts),f'Speaking Telugu · {i+1} of {len(parts)}')
+            timing={}
+            if len(phrase)<=115 and re.search(r'[ఀ-౿]',phrase):
+                timing['duration']=max(1.15,len(phrase)*.115)/settings['speed']
+            else:timing['speed']=settings['speed']
+            out=model.generate(text=phrase,language='te',voice_clone_prompt=prompt,num_step=max(steps,36),**timing)[0]
+            if i:audio.append(np.zeros(round(.16*model.sampling_rate),dtype='f'))
+            audio.append(np.asarray(out,dtype='f').reshape(-1))
+        result=np.concatenate(audio)
+    else:
+        result=model.generate(text=script,language=None if language=='auto' else language,voice_clone_prompt=prompt,speed=settings['speed'],num_step=steps)[0]
     return norm(np.asarray(result,dtype='f').reshape(-1)),model.sampling_rate
 
 def try_device(fn,*args):

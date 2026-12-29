@@ -168,7 +168,7 @@ def start(mode:Literal['cover','tts','convert']=Form(...),voice:str=Form(''),sam
           preview:float=Form(-1,ge=-1,le=900),language:Literal['te','ta','ml','en','auto']=Form('te'),quality:Literal['draft','standard','high']=Form('standard'),
           text:str=Form('',max_length=900),transcript:str=Form('',max_length=600),music:int=Form(0,ge=-30,le=6),level:int=Form(0,ge=-18,le=9),pitch:int=Form(0,ge=-12,le=12),speed:float=Form(1,ge=.75,le=1.3)):
     if not health()[mode]:fail('This model is not ready yet. Check Model status in the top bar.',503)
-    if health()['free']<1.8:fail('Free at least 2 GB on this Mac before starting.')
+    if health()['free']<1.8:fail('Free at least 2 GB on this computer before starting.')
     if mode=='tts' and not text.strip():fail('Enter the words to speak.')
     key=new_id()
     d=Path(tempfile.mkdtemp(prefix='studio-',dir=DATA/'scratch'))

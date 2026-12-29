@@ -1,5 +1,5 @@
 """Download only the public files listed in the bundled, pinned manifest."""
-import json,hashlib,threading,subprocess,shutil
+import os,json,hashlib,threading,subprocess,shutil
 from paths import APP,MODELS,DATA,health
 from fastapi import APIRouter,HTTPException
 from typing import Literal
@@ -32,7 +32,7 @@ def transfer(kind):
             tmp=MODELS/(k+'.part')
             state['current']=k
             if not tmp.exists() or tmp.stat().st_size<f['size']:
-                subprocess.run(['/usr/bin/curl','-q','--proto','=https','-fsSL','--retry','4','--connect-timeout','30','--speed-limit','1000','--speed-time','90','-C','-','-o',str(tmp),f['url']],check=True)
+                subprocess.run([shutil.which('curl.exe') if os.name=='nt' else '/usr/bin/curl','-q','--proto','=https','-fsSL','--retry','4','--connect-timeout','30','--speed-limit','1000','--speed-time','90','-C','-','-o',str(tmp),f['url']],check=True)
             with tmp.open('rb') as handle:good=hashlib.file_digest(handle,'sha256').hexdigest()==f['sha256']
             if not good:
                 tmp.unlink()
