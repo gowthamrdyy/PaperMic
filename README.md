@@ -2,7 +2,7 @@
 
 A local voice studio for Apple Silicon Macs running macOS 14 or newer. Record or import your own voice, convert a vocal, mix a song cover or read text in Telugu, Tamil, Malayalam or English.
 
-![Studio artwork](Studio/public/singer.png)
+![Studio artwork](Studio/public/hero.webp)
 
 [Download the Mac app](https://github.com/gowthamrdyy/padutha-theyaga/releases/latest/download/Padutha-Theyaga-arm64.dmg) · [Model manifest](Studio/models.json)
 
