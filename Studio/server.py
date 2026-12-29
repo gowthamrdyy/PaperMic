@@ -170,6 +170,7 @@ def start(mode:Literal['cover','tts','convert']=Form(...),voice:str=Form(''),sam
     if not health()[mode]:fail('This model is not ready yet. Check Model status in the top bar.',503)
     if health()['free']<1.8:fail('Free at least 2 GB on this computer before starting.')
     if mode=='tts' and not text.strip():fail('Enter the words to speak.')
+    if mode=='tts' and not transcript.strip():fail('IndicF5 requires the exact words from your recording.')
     key=new_id()
     d=Path(tempfile.mkdtemp(prefix='studio-',dir=DATA/'scratch'))
     try:

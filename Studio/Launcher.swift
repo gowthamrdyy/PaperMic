@@ -137,6 +137,11 @@ final class Studio: NSObject, NSApplicationDelegate, WKUIDelegate, WKNavigationD
     func webView(_ webView:WKWebView,decidePolicyFor action:WKNavigationAction,decisionHandler:@escaping (WKNavigationActionPolicy)->Void){
         guard let u=action.request.url else{decisionHandler(.cancel);return}
         if u.scheme=="about" {decisionHandler(.allow);return}
+        if action.navigationType == .linkActivated && ["https://huggingface.co/ai4bharat/IndicF5","https://huggingface.co/settings/tokens"].contains(u.absoluteString) {
+            NSWorkspace.shared.open(u)
+            decisionHandler(.cancel)
+            return
+        }
         guard u.host=="127.0.0.1" && u.port==7938 else{decisionHandler(.cancel);return}
         decisionHandler(action.shouldPerformDownload ? .download : .allow)
     }

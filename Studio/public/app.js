@@ -8,11 +8,11 @@ const time=s=>isFinite(s)&&s>=0?Math.floor(s/60)+':'+String(Math.floor(s%60)).pa
 const size=bytes=>(bytes/1024/1024).toFixed(1)+' MB';
 const fmtDate=ts=>new Date(ts*1000).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'});
 const modes={cover:['Source song','Create cover','Song cover'],tts:['Your script','Generate speech','Text to speech'],convert:['Source audio','Change voice','Voice changer']};
-const languages={te:'Telugu',ta:'Tamil',ml:'Malayalam',en:'English',auto:'Auto detect'};
+const languages={te:'Telugu',ta:'Tamil',ml:'Malayalam'};
 const examples={te:'నమస్కారం! పాడుతా తీయగాకు స్వాగతం. ఈ రోజు మనం ఒక కొత్త పాట విందాం.',ta:'வணக்கம்! இன்று ஒரு இனிய பாடலைக் கேட்போம்.',ml:'നമസ്കാരം! ഇന്ന് നമുക്കൊരു മനോഹരമായ പാട്ട് കേൾക്കാം.',en:'Welcome to Padutha Theyaga. Let’s listen to something new today.',auto:'హాయ్! Welcome to Padutha Theyaga.'};
 function pref(name,def){return localStorage.getItem('pt-'+name)||def}
 const options=(obj,value)=>Object.entries(obj).map(([k,v])=>`<option value="${k}" ${value===k?'selected':''}>${v}</option>`).join('');
-const state={mode:'cover',source:null,reference:null,lang:pref('language','te'),settings:{pitch:0,level:0,music:0,speed:1,quality:pref('quality','standard')},profiles:[],results:[],job:null,page:'studio',health:null};
+const state={mode:'cover',source:null,reference:null,lang:['te','ta','ml'].includes(pref('language','te'))?pref('language','te'):'te',settings:{pitch:0,level:0,music:0,speed:1,quality:pref('quality','standard')},profiles:[],results:[],job:null,page:'studio',health:null};
 let compareUrl=null,compareStart=0,previewAt=-1;
 let fileTarget,recorder=null,errorTimer,playing=null,pending=false,pollTimer;
 const modal=$('#modal');
@@ -68,7 +68,7 @@ function changeMode(mode){
  $('#sourceExtra').innerHTML=mode==='tts'?`<select id="language" aria-label="Speech language">${options(languages,state.lang)}</select>`:'';
  $('#mix span').textContent=mode==='cover'?'Mix settings':mode==='tts'?'Speech settings':'Voice settings';
  showPreviewLabel();
- renderClip('source');renderClip('reference');renderAdjustments();
+ renderClip('source');renderClip('reference');renderAdjustments();if(mode==='tts')$('#quality').parentElement.hidden=true;
 }
 const qualities={draft:'Quick',standard:'Balanced',high:'High quality'};
 function renderAdjustments(){
@@ -109,7 +109,7 @@ async function api(url,opts={}){
  return r.json()
 }
 function recordingDialog(){
- pause();show('Record your voice',`<p>Find a quiet spot and speak or sing naturally. Aim for 5–20 seconds with no background music.</p>
+ pause();show('Record your voice',`<p>Find a quiet spot and speak or sing naturally. Aim for 5–10 seconds with no background music.</p>
  <div class="record"><div class="signal"><span>${'<b style="height:4px"></b>'.repeat(38)}</span></div><strong id="clock">0:00</strong><small>30 second limit</small></div>
  <p>Try reading this aloud</p><p lang="${state.lang}">${examples[state.lang]}</p>
  ${action('start','Start recording','Mic','primary')}`)
@@ -149,7 +149,7 @@ function pick(){
 }
 function saveDialog(){
  show('Save voice',`<label>Voice name<input type="text" maxlength="60" id="voiceName" value="${esc(state.reference.name.replace(/\.[^.]+$/,''))}"></label>
- <label>Words in the recording <small>Optional</small><input type="text" id="voiceScript" maxlength="600" value="${esc($('#transcript').value)}"></label><p>Only save your own voice or a voice you have permission to use. This recording stays on this computer.</p>${action('save-confirm','Save voice','Save','primary')}`);
+ <label>Words in the recording <small>Required for speech</small><input type="text" id="voiceScript" maxlength="600" value="${esc($('#transcript').value)}"></label><p>Only save your own voice or a voice you have permission to use. This recording stays on this computer.</p>${action('save-confirm','Save voice','Save','primary')}`);
  $('#voiceName').select()
 }
 async function saveVoice(button){
@@ -199,17 +199,18 @@ async function showStatus(){
  clearTimeout(monitor);
  const m=await api('models'),gb=x=>(x/1e9).toFixed(2)+' GB';
  state.health=await api('health');updateHealth();
- const rows=[['cover','Song covers & voice changer'],['speech','Text to speech'],['all','All models']];
+ const rows=[['cover','Song covers & voice changer'],['speech','IndicF5 · Text to speech'],['all','All models']];
  const content=rows.map(([id,label])=>m[id].ready&&id==='all'?'':`<div class="between"><div><b>${label}</b><br><small>${m[id].ready?'Installed':gb(m[id].remaining)+' remaining'}</small></div>${m[id].ready?icon('Check'):m.active?'':action('install','Download','Download','btn dark','data-kind="'+id+'"')}</div>`).join('');
  const now=m.active?m[m.active]:null;
- show('Voice models',content+(now?`<progress value="${now.total-now.remaining}" max="${now.total}"></progress><p>Downloading and checking files · ${Math.floor(100*(1-now.remaining/now.total))}%</p>`:'')+`<p class="warning">${esc(m.error)}</p><p>${state.health.free} GB free. Shared files download once. Audio is processed locally. OmniVoice is for non-commercial use.</p>`);
+ const access=m.speech.ready||now?'':'<p>For IndicF5, request <a style="display:inline;text-decoration:underline" href="https://huggingface.co/ai4bharat/IndicF5" target="_blank" rel="noopener">model access</a>, then use a <a style="display:inline;text-decoration:underline" href="https://huggingface.co/settings/tokens" target="_blank" rel="noopener">Hugging Face read token</a> with gated model access.</p><label>Read token<input id="hfRead" type="password" autocomplete="off" maxlength="256" placeholder="Only for the speech download"></label>';
+ show('Voice models',access+content+(now?`<progress value="${now.total-now.remaining}" max="${now.total}"></progress><p>Downloading and checking files · ${Math.floor(100*(1-now.remaining/now.total))}%</p>`:'')+`<p class="warning">${esc(m.error)}</p><p>${state.health.free} GB free. Shared files download once. Audio is processed locally. IndicF5 needs an exact recording transcript.</p>`);
  if(now)monitor=setTimeout(()=>{if(modal.open&&$('#dialogTitle').textContent==='Voice models')showStatus().catch(e=>toast(e.message))},1400)
 }
 function settings(){
- show('Studio settings',`<label>Default language for speech<select id="defaultLang">${options(languages,state.lang)}</select></label><label>Generation quality<select id="defaultQuality">${options(qualities,state.settings.quality)}</select></label><p>High quality runs more processing steps. Quick is useful for short tests.</p>${action('status','Download voice models','HardDrive','link')}<br>${action('guide','How it works','CircleHelp','link')}${action('apply','Save settings','Check','primary')}`)
+ show('Studio settings',`<label>Default language for speech<select id="defaultLang">${options(languages,state.lang)}</select></label><label>Voice conversion quality<select id="defaultQuality">${options(qualities,state.settings.quality)}</select></label><p>High quality runs more processing steps. Quick is useful for short tests.</p>${action('status','Download voice models','HardDrive','link')}<br>${action('guide','How it works','CircleHelp','link')}${action('apply','Save settings','Check','primary')}`)
 }
 function guide(){
- show('How it works',`<h3>1 · Choose your source</h3><p>Song cover separates the vocals, converts them and mixes them back with the music. Voice changer works best on dry vocals or speech. For text to speech, use the native script and select a language.</p><h3>2 · Add your voice</h3><p>Record 5–20 seconds in a quiet room. Use a clean singing sample for covers or natural speech for narration. Save a voice to use it again.</p><h3>3 · Listen and export</h3><p>Start with a short clip. Full songs can take several minutes. Pitch changes affect the vocal alone. Finished WAV and MP3 files appear in Library.</p><p>Use only your own audio and voices or ones you have permission to use. OmniVoice is for non-commercial use.</p>${action('close','Got it',null,'btn dark')}`)
+ show('How it works',`<h3>1 · Choose your source</h3><p>Song cover separates the vocals, converts them and mixes them back with the music. Voice changer works best on dry vocals or speech. For text to speech, use the native script and select a language.</p><h3>2 · Add your voice</h3><p>Record 5–20 seconds in a quiet room. Use a clean singing sample for covers or natural speech for narration. Save a voice to use it again.</p><h3>3 · Listen and export</h3><p>Start with a short clip. Full songs can take several minutes. Pitch changes affect the vocal alone. Finished WAV and MP3 files appear in Library.</p><p>Use only your own audio and voices or ones you have permission to use. IndicF5 needs an exact recording transcript.</p>${action('close','Got it',null,'btn dark')}`)
 }
 function busy(on){
  $('#create').disabled=on;
@@ -223,6 +224,7 @@ async function generate(){
  if(state.mode!=='tts'&&!state.source)return toast('Choose a source audio file first.');
  
  if(!state.reference)return toast('Record, upload or choose a saved voice first.');
+ if(state.mode==='tts'&&!$('#transcript').value.trim()){$('#transcript').focus();return toast('Enter the exact words from your voice recording.')}
  pending=true;pause();busy(true);
  try{
   const data=new FormData();data.set('mode',state.mode);
@@ -307,7 +309,7 @@ document.addEventListener('click',async e=>{
   state.lang=$('#defaultLang').value;state.settings.quality=$('#defaultQuality').value;
   localStorage.setItem('pt-language',state.lang);localStorage.setItem('pt-quality',state.settings.quality);
   closeModal();changeMode(state.mode);toast('Settings saved.');break;
- case 'install':b.disabled=true;try{await api('models/'+kind,{method:'POST'});await showStatus()}finally{b.disabled=false}break;
+ case 'install':b.disabled=true;try{const body=new FormData();if(kind!=='cover'&&$('#hfRead'))body.set('token',$('#hfRead').value);await api('models/'+kind,{method:'POST',body});await showStatus()}finally{b.disabled=false}break;
  case 'refresh':case 'status':await showStatus();break;
  case 'guide':guide();break;
  case 'upload-song':upload('source');break;

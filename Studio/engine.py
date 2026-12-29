@@ -175,43 +175,19 @@ def change(source,ref,settings,device=DEVICE):
     if rms(out)<.00006:raise AudioProblem('No voice was generated. Try a different source and a clean voice sample.')
     return out*min(8,rms(source)/rms(out))
 
-@torch.inference_mode()
 def speak(ref,settings,device=DEVICE):
-    progress(9,'Loading OmniVoice')
-    from omnivoice import OmniVoice
-    model=OmniVoice.from_pretrained(str(M/'speech'),device_map=device,dtype=torch.float32 if settings['language'] in ('te','auto') or device!='mps' else torch.float16,asr_model_name=str(M/'whisper'),asr_device='cpu')
-    text=settings.get('transcript') or None
-    progress(29,'Reading your voice sample' if text else 'Transcribing your sample on this computer')
-    prompt=model.create_voice_clone_prompt(ref_audio=str(ref),ref_text=text)
-    if not str(prompt.ref_text).strip():raise AudioProblem('Please enter the words from the recording under Your voice.')
-    model._asr_pipe=None
-    release()
-    progress(49,'Generating speech in your voice')
-    language=settings['language']
-    steps={'draft':12,'standard':24,'high':36}[settings['quality']]
-    script=unicodedata.normalize('NFC',settings['text']).strip()
-    telugu=language=='te' or (language=='auto' and re.search(r'[ఀ-౿]',script))
-    if telugu and re.search(r'[ఀ-౿]',script):
-        parts=[]
-        for phrase in re.split(r'(?<=[.!?।])\s+|[\r\n]+',script):
-            if not phrase.strip():continue
-            if parts and len(parts[-1])<14 and len(parts[-1])+len(phrase)<80:
-                parts[-1]+=' '+phrase.strip()
-            else:parts.append(phrase.strip())
-        audio=[]
-        for i,phrase in enumerate(parts):
-            progress(49+43*i/len(parts),f'Speaking Telugu · {i+1} of {len(parts)}')
-            timing={}
-            if len(phrase)<=115 and re.search(r'[ఀ-౿]',phrase):
-                timing['duration']=max(1.15,len(phrase)*.115)/settings['speed']
-            else:timing['speed']=settings['speed']
-            out=model.generate(text=phrase,language='te',voice_clone_prompt=prompt,num_step=max(steps,36),**timing)[0]
-            if i:audio.append(np.zeros(round(.16*model.sampling_rate),dtype='f'))
-            audio.append(np.asarray(out,dtype='f').reshape(-1))
-        result=np.concatenate(audio)
-    else:
-        result=model.generate(text=script,language=None if language=='auto' else language,voice_clone_prompt=prompt,speed=settings['speed'],num_step=steps)[0]
-    return norm(np.asarray(result,dtype='f').reshape(-1)),model.sampling_rate
+    from paths import INDIC,APP
+    progress(12,'Loading IndicF5')
+    if not settings['transcript'].strip():raise AudioProblem('Enter the exact words in your voice sample.')
+    progress(32,'Generating speech with IndicF5')
+    subprocess.run([str(INDIC),str(APP/'indic.py'),str(ref.parent)],check=True)
+    output=ref.parent/'indic.wav'
+    if settings['speed']!=1:
+        target=ref.parent/'paced.wav'
+        subprocess.run([FFMPEG,'-nostdin','-v','error','-i',str(output),'-af',f"atempo={settings['speed']}",str(target)],check=True)
+        output=target
+    audio,sr=sf.read(output,dtype='float32')
+    return norm(audio),sr
 
 def try_device(fn,*args):
     try:return fn(*args)

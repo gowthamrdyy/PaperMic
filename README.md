@@ -2,24 +2,33 @@
   <img src="Studio/public/icon.png" width="92" alt="">
   <h1>Padutha Theyaga · పాడుతా తీయగా</h1>
   <p><strong>One voice sample. A song, a story, or a new vocal take.</strong></p>
-  <p>తెలుగు · தமிழ் · മലയാളം · English</p>
+  <p>తెలుగు · தமிழ் · മലയാളം</p>
   <p><a href="https://padutha-theyaga.vercel.app"><strong>Visit the studio</strong></a> · <a href="https://github.com/gowthamrdyy/padutha-theyaga/releases/latest/download/Padutha-Theyaga-arm64.dmg"><strong>Download for Mac</strong></a> · <a href="https://github.com/gowthamrdyy/padutha-theyaga/releases/latest">Release notes & checksums</a></p>
   <p>Apple Silicon · macOS 14+ · Windows x64 preview</p>
 </div>
 
 ![Song cover workspace with a source track on the left and your voice on the right](docs/studio.png)
 
+## New in 1.1.0 · IndicF5 voice cloning
+
+[Download the latest build](https://github.com/gowthamrdyy/padutha-theyaga/releases/latest) to upgrade. Quit the previous version first. Replace the Mac app in Applications or extract the Windows ZIP to a new folder. The old app does not auto-update. Your local library and voice profiles stay in place.
+
+1. Request [IndicF5 access](https://huggingface.co/ai4bharat/IndicF5) on your own account. Create a [read token](https://huggingface.co/settings/tokens) with access to the gated model. Enter it only in the local app under **Download models** and choose **IndicF5**. The app passes it to the download process without saving it in your profile. Model setup loads code from a pinned AI4Bharat revision.
+2. Record 5–10 seconds of clear speech. In **Words in your recording**, transcribe exactly what you said. Save your profile in **My voices**.
+3. Enter different text in **Your script** and generate speech. For an existing voice without a transcript, fill in the recorded words before generating. The voice is conditioned on the recording each time. No training is required.
+4. Download your WAV or MP3 from **Library**. Only use voices you have explicit permission to clone.
+
 ## What would you like to make?
 
 | Studio mode | Start with | What happens |
 | --- | --- | --- |
 | **Song cover** | A song with vocals and your voice sample | The app separates the lead vocal, converts its voice and mixes it back with the accompaniment. The original performance guides timing and melody. |
-| **Text to speech** | A script and a short recording | Choose Telugu, Tamil, Malayalam or English to narrate the script in your voice. |
+| **Text to speech** | A script and a short recording | Choose Telugu, Tamil or Malayalam to narrate the script in your voice. |
 | **Voice changer** | A solo vocal or spoken recording | Convert the voice directly. A clean recording with little room echo works best. |
 
 ## Windows x64 preview
 
-[Download the Windows ZIP](https://github.com/gowthamrdyy/padutha-theyaga/releases/download/v1.0.5/Padutha-Theyaga-Windows-x64.zip) · [Windows setup](WINDOWS.md). Requires Python 3.12 x64. This CPU preview launches in your browser. Windows runtime testing is pending.
+[Download the Windows ZIP](https://github.com/gowthamrdyy/padutha-theyaga/releases/download/v1.1.0/Padutha-Theyaga-Windows-x64.zip) · [Windows setup](WINDOWS.md). Requires Python 3.12 x64. This CPU preview launches in your browser. Windows runtime testing is pending.
 
 ## Mac setup and first take
 
@@ -31,10 +40,10 @@
 | Model pack | Approximate download |
 | --- | ---: |
 | Covers and voice conversion | 2.83 GB |
-| Speech | 4.24 GB |
-| Both, with shared files counted once | 6.09 GB |
+| Speech | 1.46 GB |
+| Both | 4.28 GB |
 
-Allow about **10 GB of free space** for installation and processing. The installer downloads weights from the publishers and checks them against the [SHA-256 manifest](Studio/models.json). Reopen the models panel to resume interrupted downloads.
+Allow about **10 GB of free space** for installation and processing. The installer verifies the [cover files](Studio/models.json) and the [IndicF5 checkpoint](Studio/indic.py). Reopen the models panel to resume interrupted downloads.
 
 ## Try a chorus first
 
@@ -62,14 +71,14 @@ Open **Library** to play or download finished audio. If the original singer leak
 
 ## Privacy and responsible use
 
-Audio stays on your Mac. The app runs a local service on port `7938` and stores recordings, exports and models in `~/Library/Application Support/Padutha Theyaga`. Quit after processing to stop the service. Use voices and audio you own or have permission to use. **OmniVoice speech weights are for non-commercial use.**
+Audio stays on your Mac. The app runs a local service on port `7938` and stores recordings, exports and models in `~/Library/Application Support/Padutha Theyaga`. Quit after processing to stop the service. Use voices and audio you own or have permission to use. The Hugging Face cache stores speech model files separately.
 
 ## Development
 
-On an Apple Silicon Mac with Swift, Python 3.12 and uv, run `bash build.sh` in a clean checkout. The bundled release includes CPython, dependencies and an FFmpeg binary from imageio-ffmpeg. The build needs network access to install packages. No audio or model weights are included.
+On an Apple Silicon Mac with Swift, Python 3.12, Git and uv, run `bash build.sh` in a clean checkout. The bundled release includes CPython, dependencies and an FFmpeg binary from imageio-ffmpeg. The build needs network access to install packages. No audio or model weights are included.
 
 ## Credits and use
 
 GPL-3.0 for the application code. [Seed-VC](https://github.com/Plachtaa/seed-vc/tree/51383efd921027683c89e5348211d93ff12ac2a8) modules are included under GPL-3.0 with optional training and plotting imports deferred. Fonts and Lucide icons retain their included licenses. The studio illustration is project branding.
 
-Model terms apply separately. [OmniVoice](https://huggingface.co/k2-fsa/OmniVoice) weights are for non-commercial use (CC BY-NC). The app also uses [Whisper](https://huggingface.co/openai/whisper-small), [BigVGAN](https://huggingface.co/nvidia/bigvgan_v2_44khz_128band_512x), [CAMPPlus](https://huggingface.co/funasr/campplus), [RMVPE](https://huggingface.co/lj1995/VoiceConversionWebUI), [Seed-VC](https://huggingface.co/Plachta/Seed-VC) and TorchAudio HDemucs. See [FFmpeg](https://ffmpeg.org/download.html) and [imageio-ffmpeg](https://github.com/imageio/imageio-ffmpeg) for multimedia sources and build details.
+Model terms apply separately. [IndicF5](https://huggingface.co/ai4bharat/IndicF5) requires explicit permission to clone voices. The app also uses [Whisper](https://huggingface.co/openai/whisper-small), [BigVGAN](https://huggingface.co/nvidia/bigvgan_v2_44khz_128band_512x), [CAMPPlus](https://huggingface.co/funasr/campplus), [RMVPE](https://huggingface.co/lj1995/VoiceConversionWebUI), [Seed-VC](https://huggingface.co/Plachta/Seed-VC) and TorchAudio HDemucs. See [FFmpeg](https://ffmpeg.org/download.html) and [imageio-ffmpeg](https://github.com/imageio/imageio-ffmpeg) for multimedia sources and build details.
