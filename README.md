@@ -1,22 +1,64 @@
-# Padutha Theyaga • పాడుతా తీయగా
+<div align="center">
+  <img src="Studio/public/icon.png" width="92" alt="">
+  <h1>Padutha Theyaga · పాడుతా తీయగా</h1>
+  <p><strong>One voice sample. A song, a story, or a new vocal take.</strong></p>
+  <p>తెలుగు · தமிழ் · മലയാളം · English</p>
+  <p><a href="https://padutha-theyaga.vercel.app"><strong>Visit the studio</strong></a> · <a href="https://github.com/gowthamrdyy/padutha-theyaga/releases/latest/download/Padutha-Theyaga-arm64.dmg"><strong>Download for Mac</strong></a> · <a href="https://github.com/gowthamrdyy/padutha-theyaga/releases/latest">Release notes & checksums</a></p>
+  <p>Apple Silicon · macOS 14+ · Local audio processing</p>
+</div>
 
-A local voice studio for Apple Silicon Macs running macOS 14 or newer. Record or import your own voice, convert a vocal, mix a song cover or read text in Telugu, Tamil, Malayalam or English.
+![Song cover workspace with a source track on the left and your voice on the right](docs/studio.png)
 
-![Studio artwork](Studio/public/hero.webp)
+## What would you like to make?
 
-[Download the Mac app](https://github.com/gowthamrdyy/padutha-theyaga/releases/latest/download/Padutha-Theyaga-arm64.dmg) · [Model manifest](Studio/models.json)
+| Studio mode | Start with | What happens |
+| --- | --- | --- |
+| **Song cover** | A song with vocals and your voice sample | The app separates the lead vocal, converts its voice and mixes it back with the accompaniment. The original performance guides timing and melody. |
+| **Text to speech** | A script and a short recording | Choose Telugu, Tamil, Malayalam or English to narrate the script in your voice. |
+| **Voice changer** | A solo vocal or spoken recording | Convert the voice directly. A clean recording with little room echo works best. |
 
-## Install
+## From download to first take
 
-Open the DMG and drag Padutha Theyaga to Applications. The build is ad hoc signed and has no Apple notarization. macOS may block opening it. Verify the release checksum before deciding whether to trust it.
+1. Download the DMG and the matching `SHA256SUMS.txt` from the [same release](https://github.com/gowthamrdyy/padutha-theyaga/releases/latest). With both in Downloads, run `cd ~/Downloads && shasum -a 256 -c SHA256SUMS.txt`. Look for **OK**.
+2. Open the disk image and drag **Padutha Theyaga** into **Applications**. The app is locally signed and has no Apple notarization. macOS may block launch. Only proceed if you trust the source.
+3. Open **Download models** in the top bar. Keep the app open during installation. Choose the pack that fits your first project.
+4. Record **5–20 seconds** of your voice in a quiet room, without music. Save it in **My voices** to reuse it.
 
-Choose **Download models** in the top bar. Select covers, speech, or both. Allow about 10 GB free for installation and working space. Weights are downloaded on demand from their original publishers, checked against the pinned SHA-256 manifest and shared across modes. Reopen the download panel to resume an interrupted transfer. Keep the app open until installation finishes.
+| Model pack | Approximate download |
+| --- | ---: |
+| Covers and voice conversion | 2.83 GB |
+| Speech | 4.24 GB |
+| Both, with shared files counted once | 6.09 GB |
 
-## Use
+Allow about **10 GB of free space** for installation and processing. The installer downloads weights from the publishers and checks them against the [SHA-256 manifest](Studio/models.json). Reopen the models panel to resume interrupted downloads.
 
-Record 5–20 seconds alone in a quiet room. Save a voice to reuse it. Use audio you own or have permission to edit and only clone authorized voices. For a long song, choose a 15-second preview first. Pitch changes affect only the vocal. Duets, backing singers and reverb can reduce separation quality. Speech works best with native script and a reference transcript.
+## Try a chorus first
 
-The app runs a loopback service on port 7938. Recordings, models and exports live under ~/Library/Application Support/Padutha Theyaga. The app does not send audio to a cloud service. Quit after processing to stop the service.
+Drop an MP3, WAV, M4A or FLAC file up to 150 MB into **Source song**. Choose a 15-second section with one clear singer. Listen for the words and the balance between voice and instruments. Open **Mix settings** to adjust the levels. Pitch changes affect the vocal alone. When the preview sounds right, switch back to the full song and create your cover.
+
+<details>
+<summary><strong>Try a Telugu narration</strong></summary>
+
+Select **Text to speech**, choose **Telugu** and try this line.
+
+> నమస్కారం! నా గొంతుతో నా మొదటి కథను మీకు వినిపిస్తున్నాను.
+
+For a closer match, include a transcript of the words in your reference recording. Use native script for the new narration.
+
+![Speech workspace and generation controls](docs/speech.png)
+</details>
+
+<details>
+<summary><strong>Find saved audio and troubleshoot a weak voice match</strong></summary>
+
+Open **Library** to play or download finished audio. If the original singer leaks through, try a section without harmonies, reverb or overlapping singers. If the voice sounds distant, record closer to the microphone and keep the level steady.
+
+![Library workspace](docs/library.png)
+</details>
+
+## Privacy and responsible use
+
+Audio stays on your Mac. The app runs a local service on port `7938` and stores recordings, exports and models in `~/Library/Application Support/Padutha Theyaga`. Quit after processing to stop the service. Use voices and audio you own or have permission to use. **OmniVoice speech weights are for non-commercial use.**
 
 ## Development
 
