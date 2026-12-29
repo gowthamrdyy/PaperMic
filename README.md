@@ -2,7 +2,7 @@
 
 A local voice studio for Apple Silicon Macs running macOS 14 or newer. Record or import your own voice, convert a vocal, mix a song cover or read text in Telugu, Tamil, Malayalam or English.
 
-![Studio artwork](Studio/public/singer.png)
+![Studio artwork](Studio/public/portrait.jpg)
 
 [Download the Mac app](https://github.com/gowthamrdyy/padutha-theyaga/releases/latest/download/Padutha-Theyaga-arm64.dmg) · [Model manifest](Studio/models.json)
 
@@ -24,6 +24,6 @@ On an Apple Silicon Mac with Swift, Python 3.12 and uv, run `bash build.sh` in a
 
 ## Credits and use
 
-GPL-3.0 for the application code. [Seed-VC](https://github.com/Plachtaa/seed-vc/tree/51383efd921027683c89e5348211d93ff12ac2a8) modules are included under GPL-3.0 with optional training and plotting imports deferred. Fonts and Lucide icons retain their included licenses. The portrait illustration is project branding.
+GPL-3.0 for the application code. [Seed-VC](https://github.com/Plachtaa/seed-vc/tree/51383efd921027683c89e5348211d93ff12ac2a8) modules are included under GPL-3.0 with optional training and plotting imports deferred. Fonts and Lucide icons retain their included licenses. The portrait photograph is project branding.
 
 Model terms apply separately. [OmniVoice](https://huggingface.co/k2-fsa/OmniVoice) weights are for non-commercial use (CC BY-NC). The app also uses [Whisper](https://huggingface.co/openai/whisper-small), [BigVGAN](https://huggingface.co/nvidia/bigvgan_v2_44khz_128band_512x), [CAMPPlus](https://huggingface.co/funasr/campplus), [RMVPE](https://huggingface.co/lj1995/VoiceConversionWebUI), [Seed-VC](https://huggingface.co/Plachta/Seed-VC) and TorchAudio HDemucs. See [FFmpeg](https://ffmpeg.org/download.html) and [imageio-ffmpeg](https://github.com/imageio/imageio-ffmpeg) for multimedia sources and build details.

@@ -39,7 +39,7 @@ nav a.active:after,.tabs button[aria-pressed=true]:after{content:"";position:abs
 .icon:hover,.bare:hover{background:#f4f5f0}
 main{padding:28px 0}
 #banner{width:100%;min-height:224px;aspect-ratio:4.84;position:relative;isolation:isolate;border-radius:22px;background:#ffe7bb;overflow:hidden;display:flex;align-items:center}
-.art{position:absolute;z-index:-1;inset:0;background:url('singer.png') center right/auto 100% no-repeat}
+.art{position:absolute;z-index:-1;inset:0;background:url('portrait.jpg') center right/auto 100% no-repeat}
 #banner:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#ffedc9 0%,#ffebc4 27%,rgba(255,234,195,.94) 37%,rgba(255,234,195,0) 58%);box-shadow:inset 0 0 0 1px #ac633010;border-radius:inherit}
 .banner-copy{padding:0 4.5%;color:#123f38}
 .telugu{gap:13px;color:#a94017;font:600 18px/1.25 "Kohinoor Telugu",sans-serif}
@@ -250,3 +250,8 @@ h1{font-size:clamp(28px,7.8vw,40px);letter-spacing:-1.2px}
 .compare button{border-radius:7px;font-size:13px;color:#61726e;padding:5px 13px}
 .compare button[aria-pressed=true]{background:#fff;box-shadow:0 1px 4px #28463f24;color:var(--teal)}
 @media(max-width:490px){#create{white-space:normal;line-height:1.2}#source .link{font-size:12px}.loaded{padding:14px}}
+#banner{background:#ffedcc}
+#banner .art{inset:0 0 0 49%;background:url(portrait.jpg) 50% 28%/cover no-repeat}
+#banner:after{background:linear-gradient(90deg,#fff1d8 0%,#ffedcc 49%,#ffedccaa 55%,#ffedcc00 66%)}
+@media(max-width:760px){#banner .art{left:46%;background-position:50% 30%}#banner:after{background:linear-gradient(90deg,#fff1d8,#ffedcc 46%,#ffedcc00 65%)}}
+@media(max-width:480px){#banner .art{left:48%;background-size:125% auto;background-position:50% 32%}#banner:after{background:linear-gradient(90deg,#fff1d8,#ffedcc 48%,#ffedcc00 62%)}}
