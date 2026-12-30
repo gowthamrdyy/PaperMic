@@ -13,7 +13,11 @@ final class Studio: NSObject, NSApplicationDelegate, WKUIDelegate, WKNavigationD
         withExtendedLifetime(delegate){app.run()}
     }
     let root=Bundle.main.resourceURL!.appendingPathComponent("Studio")
-    let storage=FileManager.default.urls(for:.applicationSupportDirectory,in:.userDomainMask)[0].appendingPathComponent("Padutha Theyaga")
+    let storage: URL = {
+        let base = FileManager.default.urls(for:.applicationSupportDirectory,in:.userDomainMask)[0]
+        let legacy = base.appendingPathComponent("Padutha Theyaga")
+        return FileManager.default.fileExists(atPath: legacy.path) ? legacy : base.appendingPathComponent("PaperMic")
+    }()
     let home=URL(string:"http://127.0.0.1:7938/")!
     var window:NSWindow!
     var view:WKWebView!
@@ -36,14 +40,14 @@ final class Studio: NSObject, NSApplicationDelegate, WKUIDelegate, WKNavigationD
                 if key=="b" || key=="l" {item.target=self}
             }
         }
-        menu("Padutha Theyaga",[("About Padutha Theyaga",#selector(NSApplication.orderFrontStandardAboutPanel(_:)),""),("Hide Padutha Theyaga",#selector(NSApplication.hide(_:)),"h"),("Quit Padutha Theyaga",#selector(NSApplication.terminate(_:)),"q")])
+        menu("PaperMic",[("About PaperMic",#selector(NSApplication.orderFrontStandardAboutPanel(_:)),""),("Hide PaperMic",#selector(NSApplication.hide(_:)),"h"),("Quit PaperMic",#selector(NSApplication.terminate(_:)),"q")])
         menu("Edit",[("Undo",Selector(("undo:")),"z"),("Cut",#selector(NSText.cut(_:)),"x"),("Copy",#selector(NSText.copy(_:)),"c"),("Paste",#selector(NSText.paste(_:)),"v"),("Select All",#selector(NSText.selectAll(_:)),"a")])
         menu("Studio",[("Open in Browser",#selector(browser),"b"),("Show Studio Data",#selector(folder),"l"),("Minimize",#selector(NSWindow.miniaturize(_:)),"m"),("Close",#selector(NSWindow.performClose(_:)),"w")])
         NSApp.mainMenu=main
         let room=NSScreen.main?.visibleFrame.size ?? NSSize(width:1260,height:900)
         let rect=NSRect(x:0,y:0,width:min(1280,room.width-32),height:min(894,room.height-58))
         window=NSWindow(contentRect:rect,styleMask:[.titled,.closable,.miniaturizable,.resizable],backing:.buffered,defer:false)
-        window.title="Padutha Theyaga"
+        window.title="PaperMic"
         window.minSize=NSSize(width:385,height:600)
         window.delegate=self
         window.isReleasedWhenClosed=false
@@ -57,14 +61,14 @@ final class Studio: NSObject, NSApplicationDelegate, WKUIDelegate, WKNavigationD
         window.contentView=view
         window.makeKeyAndOrderFront(nil)
         NSApp.activate(ignoringOtherApps:true)
-        view.loadHTMLString("<body style='background:#faf9f5;display:grid;place-items:center;color:#125851;font:23px Georgia'>Opening Padutha Theyaga…</body>",baseURL:nil)
+        view.loadHTMLString("<body style='background:#faf9f5;display:grid;place-items:center;color:#125851;font:23px Georgia'>Opening PaperMic…</body>",baseURL:nil)
         launch()
     }
     @objc func browser(){if loaded {NSWorkspace.shared.open(home)}}
     @objc func folder(){NSWorkspace.shared.open(storage)}
     func displayIssue(_ message:String) {
         let a=NSAlert()
-        a.messageText="Padutha Theyaga"
+        a.messageText="PaperMic"
         a.informativeText=message
         a.runModal()
     }
@@ -72,7 +76,7 @@ final class Studio: NSObject, NSApplicationDelegate, WKUIDelegate, WKNavigationD
         let fm=FileManager.default
         let python=root.appendingPathComponent(".runtime/venv/bin/python")
         guard fm.isExecutableFile(atPath:python.path) else{
-            displayIssue("Reinstall Padutha Theyaga. The local Python environment could not be found.")
+            displayIssue("Reinstall PaperMic. The local Python environment could not be found.")
             NSApp.terminate(nil)
             return
         }
@@ -112,7 +116,7 @@ final class Studio: NSObject, NSApplicationDelegate, WKUIDelegate, WKNavigationD
         request.setValue("application/json",forHTTPHeaderField:"Accept")
         URLSession.shared.dataTask(with:request){data,_,_ in
             DispatchQueue.main.async{
-                if let d=data,let obj=(try? JSONSerialization.jsonObject(with:d)) as? [String:Any],obj["studio"] as? String=="Padutha Theyaga",obj["pid"] as? Int32==self.task?.processIdentifier{
+                if let d=data,let obj=(try? JSONSerialization.jsonObject(with:d)) as? [String:Any],obj["studio"] as? String=="PaperMic",obj["pid"] as? Int32==self.task?.processIdentifier{
                     self.loaded=true
                     self.view.load(URLRequest(url:self.home))
                 } else if self.attempts<75 && self.task?.isRunning==true{

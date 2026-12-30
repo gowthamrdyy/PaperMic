@@ -1,17 +1,19 @@
 <div align="center">
   <img src="Studio/public/icon.png" width="92" alt="">
-  <h1>Padutha Theyaga · పాడుతా తీయగా</h1>
-  <p><strong>One voice sample. A song, a story, or a new vocal take.</strong></p>
+  <h1>PaperMic</h1>
+  <p><strong>Your words. Your voice.</strong></p>
   <p>తెలుగు · தமிழ் · മലയാളം</p>
-  <p><a href="https://padutha-theyaga.vercel.app"><strong>Visit the studio</strong></a> · <a href="https://github.com/gowthamrdyy/padutha-theyaga/releases/latest/download/Padutha-Theyaga-arm64.dmg"><strong>Download for Mac</strong></a> · <a href="https://github.com/gowthamrdyy/padutha-theyaga/releases/latest">Release notes & checksums</a></p>
+  <p><a href="https://papermic-studio.vercel.app"><strong>Visit the studio</strong></a> · <a href="https://github.com/gowthamrdyy/PaperMic/releases/latest/download/PaperMic-arm64.dmg"><strong>Download for Mac</strong></a> · <a href="https://github.com/gowthamrdyy/PaperMic/releases/latest">Release notes & checksums</a></p>
   <p>Apple Silicon · macOS 14+ · Windows x64 preview</p>
 </div>
 
-![Song cover workspace with a source track on the left and your voice on the right](docs/studio.png)
+![PaperMic text to speech studio](docs/speech.png)
 
-## New in 1.1.0 · IndicF5 voice cloning
+## Your first narration
 
-[Download the latest build](https://github.com/gowthamrdyy/padutha-theyaga/releases/latest) to upgrade. Quit the previous version first. Replace the Mac app in Applications or extract the Windows ZIP to a new folder. The old app does not auto-update. Your local library and voice profiles stay in place.
+Start with a short passage in Telugu, Tamil or Malayalam. PaperMic runs speech synthesis on your computer. A saved voice pairs a recording with its exact words, so you can come back tomorrow and narrate another chapter.
+
+**Upgrading from Padutha Theyaga?** Quit the old app, install PaperMic manually and open your Library. PaperMic reads your existing data in place. Old versions do not auto-update.
 
 1. Request [IndicF5 access](https://huggingface.co/ai4bharat/IndicF5) on your own account. Create a [read token](https://huggingface.co/settings/tokens) with access to the gated model. Enter it only in the local app under **Download models** and choose **IndicF5**. The app passes it to the download process without saving it in your profile. Model setup loads code from a pinned AI4Bharat revision.
 2. Record 5–10 seconds of clear speech. In **Words in your recording**, transcribe exactly what you said. Save your profile in **My voices**.
@@ -22,18 +24,18 @@
 
 | Studio mode | Start with | What happens |
 | --- | --- | --- |
-| **Song cover** | A song with vocals and your voice sample | The app separates the lead vocal, converts its voice and mixes it back with the accompaniment. The original performance guides timing and melody. |
+| **Song cover** · Preview | A song with vocals and your voice sample | The app separates the lead vocal, converts its voice and mixes it back with the accompaniment. The original performance guides timing and melody. |
 | **Text to speech** | A script and a short recording | Choose Telugu, Tamil or Malayalam to narrate the script in your voice. |
-| **Voice changer** | A solo vocal or spoken recording | Convert the voice directly. A clean recording with little room echo works best. |
+| **Voice changer** · In development | A solo vocal or spoken recording | Convert the voice directly. A clean recording with little room echo works best. |
 
 ## Windows x64 preview
 
-[Download the Windows ZIP](https://github.com/gowthamrdyy/padutha-theyaga/releases/download/v1.1.0/Padutha-Theyaga-Windows-x64.zip) · [Windows setup](WINDOWS.md). Requires Python 3.12 x64. This CPU preview launches in your browser. Windows runtime testing is pending.
+[Download the Windows ZIP](https://github.com/gowthamrdyy/PaperMic/releases/download/v1.2.0/PaperMic-Windows-x64.zip) · [Windows setup](WINDOWS.md). Requires Python 3.12 x64. This CPU preview launches in your browser. Windows runtime testing is pending.
 
 ## Mac setup and first take
 
-1. Download the DMG and the matching `SHA256SUMS.txt` from the [same release](https://github.com/gowthamrdyy/padutha-theyaga/releases/latest). With both in Downloads, run `cd ~/Downloads && shasum -a 256 -c SHA256SUMS.txt`. Look for **OK**.
-2. Open the disk image and drag **Padutha Theyaga** into **Applications**. The app is locally signed and has no Apple notarization. macOS may block launch. Only proceed if you trust the source.
+1. Download the DMG and the matching `SHA256SUMS.txt` from the [same release](https://github.com/gowthamrdyy/PaperMic/releases/latest). With both in Downloads, run `cd ~/Downloads && grep PaperMic-arm64.dmg SHA256SUMS.txt | shasum -a 256 -c -`. Look for **OK**.
+2. Open the disk image and drag **PaperMic** into **Applications**. The app is locally signed and has no Apple notarization. macOS may block launch. Only proceed if you trust the source.
 3. Open **Download models** in the top bar. Keep the app open during installation. Choose the pack that fits your first project.
 4. Record **5–20 seconds** of your voice in a quiet room, without music. Save it in **My voices** to reuse it.
 
@@ -45,7 +47,11 @@
 
 Allow about **10 GB of free space** for installation and processing. The installer verifies the [cover files](Studio/models.json) and the [IndicF5 checkpoint](Studio/indic.py). Reopen the models panel to resume interrupted downloads.
 
-## Try a chorus first
+## Song cover preview
+
+![Song cover and voice selection](docs/studio.png)
+
+Singing can sound different from the reference. The optional **Closer** mode compares two takes for vocal similarity and takes longer.
 
 Drop an MP3, WAV, M4A or FLAC file up to 150 MB into **Source song**. Choose a 15-second section with one clear singer. Listen for the words and the balance between voice and instruments. Open **Mix settings** to adjust the levels. Pitch changes affect the vocal alone. When the preview sounds right, switch back to the full song and create your cover.
 
@@ -58,7 +64,7 @@ Select **Text to speech**, choose **Telugu** and try this line.
 
 For Telugu, use a clean 5–10 second Telugu sample and include an exact transcript of the words in your reference recording. Use native script for the new narration.
 
-![Speech workspace and generation controls](docs/speech.png)
+
 </details>
 
 <details>
@@ -66,12 +72,12 @@ For Telugu, use a clean 5–10 second Telugu sample and include an exact transcr
 
 Open **Library** to play or download finished audio. If the original singer leaks through, try a section without harmonies, reverb or overlapping singers. If the voice sounds distant, record closer to the microphone and keep the level steady.
 
-![Library workspace](docs/library.png)
+
 </details>
 
 ## Privacy and responsible use
 
-Audio stays on your Mac. The app runs a local service on port `7938` and stores recordings, exports and models in `~/Library/Application Support/Padutha Theyaga`. Quit after processing to stop the service. Use voices and audio you own or have permission to use. The Hugging Face cache stores speech model files separately.
+Audio stays on your computer. The app runs a local service on port `7938` and stores recordings, exports and models on Mac in `~/Library/Application Support/PaperMic` (or the original `Padutha Theyaga` directory on upgrades). Quit after processing to stop the service. Use voices and audio you own or have permission to use. The Hugging Face cache stores speech model files separately.
 
 ## Development
 

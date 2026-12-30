@@ -280,3 +280,22 @@ dialog{border-top:5px solid #d6561c}
 .collection .titleline:before{background:url(guitar.webp) center/contain no-repeat;aspect-ratio:1.333;right:24%}
 #voices .titleline:before{background-image:url(console.webp);aspect-ratio:.8;right:30%}
 @media(max-width:760px){#banner .art{background-image:url(mobile.webp);max-width:48%;background-position:center 74%;background-size:cover}}
+
+/* PaperMic */
+.brand i{margin-left:0}
+.brand{font-size:29px}
+#banner{background:linear-gradient(110deg,#ffedc8,#fff0d7 58%,#ffebc7)}
+#banner[data-mode="tts"] .art{background:url(narrator.webp) center 47%/100% auto no-repeat;aspect-ratio:2.1;max-width:51%;right:3%;mask-image:linear-gradient(90deg,transparent,#000 19%,#000 94%,transparent);mix-blend-mode:multiply}
+#banner .telugu{font:700 11px DM,sans-serif;text-transform:uppercase;letter-spacing:2.1px}
+#banner h1{font-size:clamp(40px,4.5vw,65px);letter-spacing:-.045em}
+#banner[data-mode="tts"] h1{font-size:clamp(33px,4.2vw,59px)}
+#banner p{font-size:clamp(13px,1.3vw,17px)}
+.tabs{gap:clamp(14px,2vw,34px)}
+.tabs button{gap:7px}
+.tabs .status-note{font-size:11px;line-height:1.6;letter-spacing:0;border:1px solid #eac8a1;background:#ffe9c8;color:#963d19;padding:1px 7px;border-radius:6px;font-weight:600}
+.tabs [data-mode="convert"] .status-note{background:#e6eee7;border-color:#c8ddd0;color:#386057}
+#scriptField{background:#fff8e9;border-color:#e4be91}
+#script{font-size:16px;line-height:1.65}
+@media(max-width:950px){.tab-row{padding:0 16px}.tabs button{font-size:13px}.help span{display:none}.tabs button svg{display:none}#banner p{max-width:50vw}}
+@media(max-width:760px){#banner[data-mode="tts"] .art{width:55%;right:0;background-size:auto 111%;background-position:74% center}#banner h1 em{display:block}#banner .telugu{font-size:9px;letter-spacing:1px}#banner .telugu svg{display:none}#banner p{font-size:12px;max-width:43vw}.tabs{gap:4px}.tabs button{gap:2px;font-size:12px}.tabs .status-note{font-size:10px}.tab-row{padding:0 4px}#banner{min-height:158px}.brand{font-size:24px}}
+@media(max-width:540px){#banner[data-mode="tts"] h1{font-size:29px}.tabs button{font-size:11px}.tabs .status-note{padding:1px 4px}}

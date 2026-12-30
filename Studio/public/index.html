@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#fbfaf6">
-<title>Padutha Theyaga · Voice Studio</title>
+<title>PaperMic · Voice Studio</title>
 <link rel="icon" href="/icon.png">
 <link rel="stylesheet" href="/style.css">
 <script defer src="/icons.js"></script>
@@ -11,7 +11,7 @@
 </head>
 <body>
 <header><div class="wrap top">
-<a href="#studio" class="brand"><img src="/icon.png" alt="">Padutha<i>Theyaga</i></a>
+<a href="#studio" class="brand"><img src="/icon.png" alt="">Paper<i>Mic</i></a>
 <nav aria-label="Main navigation">
 <a href="#studio" data-nav="studio"><i data-icon="AudioLines"></i>Studio</a>
 <a href="#voices" data-nav="voices"><i data-icon="Mic"></i>My voices</a>
@@ -23,25 +23,25 @@
 <section id="banner">
 <div class="art"></div>
 <div class="banner-copy">
-<div class="telugu" lang="te"><span>పాడుతా తీయగా</span><svg width="74" height="14" viewBox="0 0 74 14" fill="none" aria-hidden="true"><path d="M1 7H48M61 7H74" stroke="currentColor"/><path d="M55 0Q56 6 61 7Q56 8 55 14Q54 8 49 7Q54 6 55 0" fill="currentColor"/></svg></div>
-<h1>Voice <em>Studio</em></h1>
-<p>Turn a song or a script into your own voice.</p>
+<div class="telugu" lang="en"><span>On-device voice studio</span><svg width="74" height="14" viewBox="0 0 74 14" fill="none" aria-hidden="true"><path d="M1 7H48M61 7H74" stroke="currentColor"/><path d="M55 0Q56 6 61 7Q56 8 55 14Q54 8 49 7Q54 6 55 0" fill="currentColor"/></svg></div>
+<h1>Your words. <em>Your voice.</em></h1>
+<p>Narrate in Telugu, Tamil or Malayalam.</p>
 </div>
 </section>
 <section id="studio">
 <div class="paper">
 <div class="tab-row">
 <div class="tabs" aria-label="Creation mode">
-<button data-mode="cover" aria-pressed="true"><i data-icon="Music4"></i>Song cover</button>
-<button data-mode="tts" aria-pressed="false"><i data-icon="Speech"></i>Text to speech</button>
-<button data-mode="convert" aria-pressed="false"><i data-icon="AudioWaveform"></i>Voice changer</button>
+<button data-mode="tts" aria-pressed="true"><i data-icon="Speech"></i>Text to speech</button>
+<button data-mode="cover" aria-pressed="false"><i data-icon="Music4"></i>Song cover <span class="status-note">Preview</span></button>
+<button data-mode="convert" aria-pressed="false"><i data-icon="AudioWaveform"></i>Voice changer <span class="status-note">In development</span></button>
 </div>
 <button class="bare help" data-action="guide" aria-label="How it works"><i data-icon="CircleHelp"></i><span>How it works</span></button>
 </div>
 <div class="inputs">
 <div class="side"><div class="label"><span class="num">1</span><h2 id="sourceTitle">Source song</h2><span id="sourceExtra"></span></div>
 <div id="source"></div>
-<div id="scriptField" hidden><textarea id="script" maxlength="900" placeholder="Type what you'd like your voice to say…" aria-label="Text to speak"></textarea>
+<div id="scriptField" hidden><textarea id="script" maxlength="900" placeholder="Write or paste your script in the selected language…" aria-label="Text to speak"></textarea>
 <div><button data-action="example" class="link">Use example</button><span id="count">0 / 900</span></div></div></div>
 <div class="side"><div class="label"><span class="num">2</span><h2>Your voice</h2><button class="bare" data-action="pick" id="pick"><i data-icon="FolderOpen"></i>Saved voices</button></div>
 <div id="reference"></div>
@@ -50,7 +50,7 @@
 </div>
 <div id="adjustments" hidden></div>
 <div class="action-bar"><button id="mix" data-action="mix" aria-expanded="false"><i data-icon="SlidersHorizontal"></i><span>Mix settings</span><i data-icon="ChevronDown"></i></button>
-<button class="primary" id="create" data-action="generate"><i data-icon="Sparkles"></i>Create cover</button></div>
+<button class="primary" id="create" data-action="generate"><i data-icon="Sparkles"></i>Generate speech</button></div>
 </div>
 <div id="job" aria-live="polite" hidden></div>
 <div id="recent"></div>

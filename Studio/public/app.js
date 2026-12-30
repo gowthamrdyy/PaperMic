@@ -9,10 +9,10 @@ const size=bytes=>(bytes/1024/1024).toFixed(1)+' MB';
 const fmtDate=ts=>new Date(ts*1000).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'});
 const modes={cover:['Source song','Create cover','Song cover'],tts:['Your script','Generate speech','Text to speech'],convert:['Source audio','Change voice','Voice changer']};
 const languages={te:'Telugu',ta:'Tamil',ml:'Malayalam'};
-const examples={te:'నమస్కారం! పాడుతా తీయగాకు స్వాగతం. ఈ రోజు మనం ఒక కొత్త పాట విందాం.',ta:'வணக்கம்! இன்று ஒரு இனிய பாடலைக் கேட்போம்.',ml:'നമസ്കാരം! ഇന്ന് നമുക്കൊരു മനോഹരമായ പാട്ട് കേൾക്കാം.',en:'Welcome to Padutha Theyaga. Let’s listen to something new today.',auto:'హాయ్! Welcome to Padutha Theyaga.'};
+const examples={te:'నమస్కారం! ఇది నా గొంతులో వినిపించే చిన్న కథ. ఒక ఊరిలో ఒక చిలుక ఉండేది.',ta:'வணக்கம்! இன்று ஒரு இனிய பாடலைக் கேட்போம்.',ml:'നമസ്കാരം! ഇന്ന് നമുക്കൊരു മനോഹരമായ പാട്ട് കേൾക്കാം.',en:'Welcome to PaperMic. Let’s listen to something new today.',auto:'హాయ్! Welcome to PaperMic.'};
 function pref(name,def){return localStorage.getItem('pt-'+name)||def}
 const options=(obj,value)=>Object.entries(obj).map(([k,v])=>`<option value="${k}" ${value===k?'selected':''}>${v}</option>`).join('');
-const state={mode:'cover',source:null,reference:null,lang:['te','ta','ml'].includes(pref('language','te'))?pref('language','te'):'te',settings:{pitch:0,level:0,music:0,speed:1,quality:pref('quality','standard')},profiles:[],results:[],job:null,page:'studio',health:null};
+const state={mode:'tts',source:null,reference:null,lang:['te','ta','ml'].includes(pref('language','te'))?pref('language','te'):'te',settings:{match:"normal",pitch:0,level:0,music:0,speed:1,quality:pref('quality','standard')},profiles:[],results:[],job:null,page:'studio',health:null};
 let compareUrl=null,compareStart=0,previewAt=-1;
 let fileTarget,recorder=null,errorTimer,playing=null,pending=false,pollTimer;
 const modal=$('#modal');
@@ -63,6 +63,10 @@ function preview(){
 }
 function changeMode(mode){
  state.mode=mode;
+ $('#banner').dataset.mode=mode;
+ $('#banner h1').innerHTML=mode==='tts'?'Your words. <em>Your voice.</em>':mode==='cover'?'Song <em>cover</em>':'Voice <em>changer</em>';
+ $('#banner p').textContent=mode==='tts'?'Narrate in Telugu, Tamil or Malayalam.':mode==='cover'?'Preview · Singing may sound different from your voice.':'In development · Best with isolated speech or vocals.';
+
  $$('.tabs button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
  $('#sourceTitle').textContent=modes[mode][0];$('#source').hidden=mode==='tts';$('#scriptField').hidden=mode!=='tts';
  $('#sourceExtra').innerHTML=mode==='tts'?`<select id="language" aria-label="Speech language">${options(languages,state.lang)}</select>`:'';
@@ -75,6 +79,7 @@ function renderAdjustments(){
  const slider=(key,label,min,max,step,unit)=>`<div><label for="${key}">${label}<output>${+state.settings[key]}${unit}</output></label><input type="range" id="${key}" data-slider="${key}" data-unit="${unit}" min="${min}" max="${max}" step="${step}" value="${state.settings[key]}"></div>`;
  $('#adjustments').innerHTML=(state.mode==='tts'?slider('speed','Speed',.75,1.3,.05,'×'):slider('pitch','Vocal pitch',-12,12,1,' st'))+
  (state.mode==='cover'?slider('level','Voice volume',-18,9,1,' dB')+slider('music','Music volume',-30,6,1,' dB'):'')+
+ (state.mode==='tts'?'':`<div><label for="match">Voice match</label><select id="match">${options({normal:'Standard',close:'Closer · 2 takes'},state.settings.match)}</select></div>`)+
  `<div><label for="quality">Quality</label><select id="quality">${options(qualities,state.settings.quality)}</select></div>`
 }
 function updateClip(key,file){
@@ -96,6 +101,9 @@ function receive(key,blob){
   if(key==='reference'&&(probe.duration<3||probe.duration>30.1)){updateClip(key,null);toast('Choose a voice recording between 3 and 30 seconds.')}
  };
  updateClip(key,{name:blob.name,blob,url})
+ if(key==='source'&&state.mode==='cover'&&/vocals?|acapella/i.test(blob.name)){
+  toast('Vocals only? Choose Voice changer to skip separation and keep the original singer out of the backing track.')
+ }
 }
 $('#audioFile').onchange=e=>receive(fileTarget,e.target.files[0]);
 for(const name of ['dragover','dragleave','drop'])document.addEventListener(name,e=>{
@@ -104,7 +112,7 @@ for(const name of ['dragover','dragleave','drop'])document.addEventListener(name
  box.classList.toggle('over',name==='dragover');if(name==='drop')receive(box.dataset.drop,e.dataTransfer.files[0])
 });
 async function api(url,opts={}){
- const r=await fetch('/api/'+url,{...opts,headers:{'X-Padutha':'studio',...opts.headers}});
+ const r=await fetch('/api/'+url,{...opts,headers:{'X-PaperMic':'studio',...opts.headers}});
  if(!r.ok){const body=await r.json().catch(()=>({}));throw Error(typeof body.detail==='string'?body.detail:'The request failed. Check the audio and try again.')}
  return r.json()
 }
@@ -184,8 +192,8 @@ async function refresh(){
  if(data.running&&!state.job)watch(data.running)
 }
 function updateHealth(){
- const ready=state.health?.cover&&state.health?.tts;
- $('#connected').classList.toggle('waiting',!ready);$('#connected').title=ready?'All local models are ready':'Check local model status';
+ const ready=state.health?.tts;
+ $('#connected').classList.toggle('waiting',!ready);$('#connected').title=ready?'Speech model ready · Manage models':'Check local model status';
  $('#connected span:last-child').textContent=ready?'Models':'Download models'
 }
 function route(){
@@ -199,7 +207,7 @@ async function showStatus(){
  clearTimeout(monitor);
  const m=await api('models'),gb=x=>(x/1e9).toFixed(2)+' GB';
  state.health=await api('health');updateHealth();
- const rows=[['cover','Song covers & voice changer'],['speech','IndicF5 · Text to speech'],['all','All models']];
+ const rows=[['speech','IndicF5 · Text to speech'],['cover','Song cover & voice changer · Experimental'],['all','All models']];
  const content=rows.map(([id,label])=>m[id].ready&&id==='all'?'':`<div class="between"><div><b>${label}</b><br><small>${m[id].ready?'Installed':gb(m[id].remaining)+' remaining'}</small></div>${m[id].ready?icon('Check'):m.active?'':action('install','Download','Download','btn dark','data-kind="'+id+'"')}</div>`).join('');
  const now=m.active?m[m.active]:null;
  const access=m.speech.ready||now?'':'<p>For IndicF5, request <a style="display:inline;text-decoration:underline" href="https://huggingface.co/ai4bharat/IndicF5" target="_blank" rel="noopener">model access</a>, then use a <a style="display:inline;text-decoration:underline" href="https://huggingface.co/settings/tokens" target="_blank" rel="noopener">Hugging Face read token</a> with gated model access.</p><label>Read token<input id="hfRead" type="password" autocomplete="off" maxlength="256" placeholder="Only for the speech download"></label>';
@@ -207,10 +215,10 @@ async function showStatus(){
  if(now)monitor=setTimeout(()=>{if(modal.open&&$('#dialogTitle').textContent==='Voice models')showStatus().catch(e=>toast(e.message))},1400)
 }
 function settings(){
- show('Studio settings',`<label>Default language for speech<select id="defaultLang">${options(languages,state.lang)}</select></label><label>Voice conversion quality<select id="defaultQuality">${options(qualities,state.settings.quality)}</select></label><p>High quality runs more processing steps. Quick is useful for short tests.</p>${action('status','Download voice models','HardDrive','link')}<br>${action('guide','How it works','CircleHelp','link')}${action('apply','Save settings','Check','primary')}`)
+ show('Studio settings',`<label>Default language for speech<select id="defaultLang">${options(languages,state.lang)}</select></label><label>Cover and conversion quality<select id="defaultQuality">${options(qualities,state.settings.quality)}</select></label><p>High quality runs more processing steps. Quick is useful for short tests.</p>${action('status','Download voice models','HardDrive','link')}<br>${action('guide','How it works','CircleHelp','link')}${action('apply','Save settings','Check','primary')}`)
 }
 function guide(){
- show('How it works',`<h3>1 · Choose your source</h3><p>Song cover separates the vocals, converts them and mixes them back with the music. Voice changer works best on dry vocals or speech. For text to speech, use the native script and select a language.</p><h3>2 · Add your voice</h3><p>Record 5–20 seconds in a quiet room. Use a clean singing sample for covers or natural speech for narration. Save a voice to use it again.</p><h3>3 · Listen and export</h3><p>Start with a short clip. Full songs can take several minutes. Pitch changes affect the vocal alone. Finished WAV and MP3 files appear in Library.</p><p>Use only your own audio and voices or ones you have permission to use. IndicF5 needs an exact recording transcript.</p>${action('close','Got it',null,'btn dark')}`)
+ show('How it works',`<h3>1 · Choose your source</h3><p>Choose Telugu, Tamil or Malayalam. Enter your new words in the native script. Song cover is a preview and Voice changer is in development. Both can vary in voice similarity.</p><h3>2 · Add your voice</h3><p>Record 5–20 seconds in a quiet room. Use a clean singing sample for covers or natural speech for narration. Save a voice to use it again.</p><h3>3 · Listen and export</h3><p>Start with a short clip. Full songs can take several minutes. Pitch changes affect the vocal alone. Finished WAV and MP3 files appear in Library.</p><p>Use only your own audio and voices or ones you have permission to use. IndicF5 needs an exact recording transcript.</p>${action('close','Got it',null,'btn dark')}`)
 }
 function busy(on){
  $('#create').disabled=on;
@@ -294,6 +302,7 @@ document.addEventListener('input',e=>{
 });
 document.addEventListener('change',e=>{
  if(e.target.id==='language')state.lang=e.target.value;
+ if(e.target.id==='match')state.settings.match=e.target.value;
  if(e.target.id==='quality')state.settings.quality=e.target.value
 });
 document.addEventListener('click',async e=>{
@@ -337,5 +346,5 @@ document.addEventListener('click',async e=>{
  }
  }catch(err){toast(err.message)}
 });
-changeMode('cover');route();renderCollections();refresh().catch(()=>{updateHealth();toast('Open Padutha Theyaga from its local launcher to connect.')});
+changeMode('tts');route();renderCollections();refresh().catch(()=>{updateHealth();toast('Open PaperMic from its local launcher to connect.')});
 setInterval(async()=>{if(!state.health?.cover||!state.health?.tts){try{state.health=await api('health');updateHealth()}catch{}}},12000);

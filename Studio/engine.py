@@ -128,19 +128,33 @@ class VoiceConverter:
             audio=audio[i:i+width]
         audio=norm(audio)
         self.prompt,x=self.condition(audio)
-        bank=torchaudio.compliance.kaldi.fbank(torch.from_numpy(x)[None],num_mel_bins=80,dither=0,sample_frequency=16000)
-        self.speaker=self.style((bank-bank.mean(dim=0,keepdim=True))[None]).to(self.device)
+        self.speaker=self.embedding(x).to(self.device)
         self.mel=mel_spectrogram(torch.from_numpy(audio)[None],n_fft=2048,num_mels=128,sampling_rate=RATE,hop_size=512,win_size=2048,fmin=0,fmax=None,center=False).to(self.device)
-    def convert(self,audio,shift,steps):
+    def embedding(self,x):
+        bank=torchaudio.compliance.kaldi.fbank(torch.from_numpy(x)[None],num_mel_bins=80,dither=0,sample_frequency=16000)
+        return self.style((bank-bank.mean(dim=0,keepdim=True))[None])
+
+    def similarity(self,audio):
+        vector=self.embedding(soxr.resample(audio,RATE,16000))
+        return torch.cosine_similarity(self.speaker.cpu(),vector).item()
+
+    def convert(self,audio,shift,steps,match=False):
         n=len(audio)
         padded=np.pad(audio,(0,max(RATE*2,math.ceil(n/512)*512)-n))
         cond,_=self.condition(padded,shift)
         mixed=torch.cat([self.prompt,cond],dim=1)
         lens=torch.tensor([mixed.size(1)],device=self.device)
-        mel=self.model.cfm.inference(mixed,lens,self.mel,self.speaker,None,steps,inference_cfg_rate=.7)
-        converted=self.vocoder(mel[:,:,self.mel.shape[-1]:].float()).flatten().cpu().numpy()
-        if len(converted)<n or not np.isfinite(converted).all():raise ValueError('Invalid generated samples')
-        return converted[:n]
+        def render(guidance):
+            mel=self.model.cfm.inference(mixed,lens,self.mel,self.speaker,None,steps,inference_cfg_rate=guidance)
+            converted=self.vocoder(mel[:,:,self.mel.shape[-1]:].float()).flatten().cpu().numpy()
+            if len(converted)<n or not np.isfinite(converted).all():raise ValueError('Invalid generated samples')
+            return converted[:n]
+        first=render(.7)
+        if not match or n<RATE*2:
+            return first
+        second=render(1.3)
+        return max((first,second),key=self.similarity)
+
 
 @torch.inference_mode()
 def change(source,ref,settings,device=DEVICE):
@@ -162,7 +176,7 @@ def change(source,ref,settings,device=DEVICE):
         if rms(src)<max(.0002,peak*.0009):
             out=np.zeros_like(src)
         else:
-            out=engine.convert(src,settings['pitch'],steps)
+            out=engine.convert(src,settings['pitch'],steps,settings.get('match')=='close')
             # Attenuate hallucinated breaths during instrumental breaks.
             block=441
             env=np.sqrt((np.pad(src**2,(0,(-len(src))%block))).reshape(-1,block).mean(1))

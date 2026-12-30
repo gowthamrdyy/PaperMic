@@ -23,7 +23,7 @@ async def lifetime(app):
         for p in procs.values():
             if p.poll() is None:p.terminate()
 
-app=FastAPI(title='Padutha Theyaga',docs_url=None,redoc_url=None,openapi_url=None,lifespan=lifetime)
+app=FastAPI(title='PaperMic',docs_url=None,redoc_url=None,openapi_url=None,lifespan=lifetime)
 from downloads import router
 app.include_router(router)
 @app.middleware('http')
@@ -31,7 +31,7 @@ async def local(req:Request,call_next):
     host=req.headers.get('host','')
     if host not in (f'127.0.0.1:{PORT}',f'localhost:{PORT}') or req.headers.get('sec-fetch-site','same-origin') not in ('same-origin','none'):
         return JSONResponse({'detail':'Open the local app directly.'},403)
-    if req.headers.get('origin',f'http://{host}')!=f'http://{host}' or (req.method not in ('GET','HEAD') and req.headers.get('x-padutha')!='studio'):
+    if req.headers.get('origin',f'http://{host}')!=f'http://{host}' or (req.method not in ('GET','HEAD') and req.headers.get('x-papermic')!='studio'):
         return JSONResponse({'detail':'Only the local studio can change files.'},403)
     length=req.headers.get('content-length','0')
     if not length.isdigit() or int(length)>178*1024**2:
@@ -63,7 +63,7 @@ def working():
     return next((j.copy() for j in jobs.values() if j['status']=='running'),None)
 
 @app.get('/api/health')
-def check():return dict(health(),studio='Padutha Theyaga',pid=os.getpid())
+def check():return dict(health(),studio='PaperMic',pid=os.getpid())
 @app.get('/api/state')
 def state():
     with lock:return {'health':health(),'voices':items('voices'),'library':items('library'),'running':working()}
@@ -165,7 +165,7 @@ def job(key:str):
 
 @app.post('/api/jobs')
 def start(mode:Literal['cover','tts','convert']=Form(...),voice:str=Form(''),sample:UploadFile|None=None,source:UploadFile|None=None,
-          preview:float=Form(-1,ge=-1,le=900),language:Literal['te','ta','ml','en','auto']=Form('te'),quality:Literal['draft','standard','high']=Form('standard'),
+          match:Literal["normal","close"]=Form("normal"),preview:float=Form(-1,ge=-1,le=900),language:Literal['te','ta','ml','en','auto']=Form('te'),quality:Literal['draft','standard','high']=Form('standard'),
           text:str=Form('',max_length=900),transcript:str=Form('',max_length=600),music:int=Form(0,ge=-30,le=6),level:int=Form(0,ge=-18,le=9),pitch:int=Form(0,ge=-12,le=12),speed:float=Form(1,ge=.75,le=1.3)):
     if not health()[mode]:fail('This model is not ready yet. Check Model status in the top bar.',503)
     if health()['free']<1.8:fail('Free at least 2 GB on this computer before starting.')
@@ -186,7 +186,7 @@ def start(mode:Literal['cover','tts','convert']=Form(...),voice:str=Form(''),sam
             name=(pretty(Path(source.filename or 'Recording').stem) or 'Recording')+(' · Cover' if mode=='cover' else ' · Voice')
         else:name=pretty(text[:46]) or 'Speech'
         if preview>=0 and mode!='tts':name+=' (preview)'
-        params=dict(mode=mode,preview=preview,language=language,quality=quality,text=text.strip(),transcript=transcript.strip(),music=music,level=level,pitch=pitch,speed=speed)
+        params=dict(mode=mode,match=match,preview=preview,language=language,quality=quality,text=text.strip(),transcript=transcript.strip(),music=music,level=level,pitch=pitch,speed=speed)
         (d/'params.json').write_text(json.dumps(params))
         with lock:
             if working():fail('A recording is already in progress. Finish or cancel it first.',409)

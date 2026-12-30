@@ -1,6 +1,6 @@
 #!/bin/bash
 set -eu
-app="Padutha Theyaga.app"
+app="PaperMic.app"
 test ! -e "$app"
 s="$app/Contents/Resources/Studio"
 r="$s/.runtime"
