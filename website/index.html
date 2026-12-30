@@ -1,26 +1,83 @@
-<!doctype html><html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Padutha Theyaga — A voice studio for Mac and Windows</title>
-<meta name="description" content="Record your own voice, sing a cover or narrate a script on Mac or Windows. Download Padutha Theyaga."><link rel="icon" href="icon.png">
-<style>
-@font-face{font-family:Title;src:url(serif.ttf)}@font-face{font-family:Title;src:url(italic.ttf);font-style:italic}@font-face{font-family:Body;src:url(regular.ttf)}@font-face{font-family:Body;src:url(bold.ttf);font-weight:700}
-*{box-sizing:border-box}body{margin:0;font:1.05rem/1.5 Body,sans-serif;color:#093e39;background:#fff7e6}a{color:inherit;text-underline-offset:5px;text-decoration-thickness:1px}header,nav,.logo,.actions,footer,.tabs{display:flex;align-items:center}header,footer{justify-content:space-between;padding:22px 6%}nav{gap:34px}nav a,.btn,.logo{text-decoration:none}nav a:hover,.actions a:hover{opacity:.8}.logo{font:1.65rem Title,serif;letter-spacing:-1px;white-space:nowrap}.logo img{width:44px;margin-right:10px}i{color:#be4517}.logo i{margin-left:5px}
-.hero{position:relative;overflow:hidden;background:#ffdfa3;isolation:isolate;display:flex;align-items:center;min-height:clamp(535px,42vw,730px)}.hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#ffedc9 0%,#ffebc3f7 33%,transparent 59%),url(hero.webp) 77% center/auto 100% no-repeat}.copy{padding:4.5% 0 5% 7%;width:46%}.te{font:600 1.3rem "Kohinoor Telugu",sans-serif;color:#9c3916}h1,h2{margin:18px 0;font:400 clamp(4.5rem,7.1vw,8.5rem)/.98 Title,serif;letter-spacing:-.05em}p{margin:0 0 1.65em;max-width:440px;font-size:1.14rem}.actions{gap:20px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;border-radius:12px;padding:16px 24px;background:#0b4c44;color:white;font-weight:bold;box-shadow:0 5px 18px #07302e18;transition:.2s}.btn:hover{transform:translateY(-2px)}small{display:block;font-size:.9rem;margin-top:14px}.strip{background:#093e39;color:#ffedce;display:flex;justify-content:center;align-items:center;gap:4.5vw;padding:29px 3%;font:1.4rem Title,serif}.strip span{color:#ff9856}
-section{padding:7%}.tour{display:grid;grid-template-columns:34% 61%;gap:5%;align-items:center}h2{font-size:clamp(3rem,4.5vw,5.7rem);margin:0 0 26px}.tour img{width:100%;border:1px solid #28462d30;border-radius:16px;box-shadow:0 22px 54px #48290921}.tabs{flex-wrap:wrap;gap:8px;margin-bottom:22px}.tabs button{cursor:pointer;border-radius:40px;border:1px solid #0c453f55;background:none;color:inherit;font:bold .92rem Body;padding:11px 19px}.tabs [aria-pressed=true]{background:#114a43;color:white}.setup{display:grid;grid-template-columns:42% 54%;gap:4%;background:#ffe5b7}details{border-top:1px solid #17483f44;padding:1.2em 0}summary{font-weight:bold;cursor:pointer;font-size:1.18rem}details p{margin:16px 0 0;max-width:none;font-size:1.04rem}footer{padding-block:32px}footer a{font-size:.95rem}
-@media(max-width:1050px){.hero:before{background-position:0,67% center}.copy{padding-left:5%;width:48%}.copy p{max-width:320px}.actions{gap:12px}.btn{padding:14px 16px}.tour{grid-template-columns:1fr}.tour img{margin:0 0 4%}.tour p{max-width:none}.tour h2 br{display:none}}
-@media(max-width:760px){header{padding:16px 5%}.logo{font-size:1.27rem}.logo img{width:34px;margin-right:6px}nav{gap:12px;font-size:.9rem}nav a:not(:last-child){display:none}.hero{display:block;padding-top:0}.hero:before{display:none}.hero:after{content:'';display:block;height:74vw;background:linear-gradient(#ffebc3,transparent 15%),url(hero.webp) 79% center/auto 100%}.hero{background:#ffebc3}.copy{padding:36px 6% 0;width:auto}.copy p{max-width:440px;font-size:1.04rem}.copy h1{font-size:clamp(3.7rem,14vw,5.5rem)}.te{font-size:1rem}.strip{gap:2vw;font-size:1.02rem;padding:20px 2%}.setup,.tour{display:block}section{padding:48px 6%}.setup details:first-child{margin-top:32px}footer{gap:22px;flex-wrap:wrap}.actions{font-size:.93rem}.tour img{margin:0}.tour p{font-size:1rem}small{font-size:.83rem}}
-.hero:before{inset:0 0 0 42%;background:url(hero.webp) 50% 10%/cover no-repeat;mask-image:linear-gradient(90deg,transparent,black 11%)}.hero{background:linear-gradient(110deg,#fff3d9,#ffdfa3)}.copy{z-index:1}.hero p{text-wrap:pretty} @media(max-width:1050px){.hero:before{left:44%;background-position:50% 10%}} @media(max-width:760px){.hero:after{height:85vw;background:linear-gradient(#ffebc3,transparent 8%),url(hero.webp) 50% 10%/cover no-repeat}.hero{background:#ffebc3}} .logo img{border-radius:24%}.hero:before{background-position:50% 29%}.setup img{display:block;width:min(230px,75%);border-radius:20px;margin:28px 0 0}.hero{background:#fff0d3}@media(max-width:760px){.hero:after{background:linear-gradient(#fff0d3,transparent 12%),url(mobile.webp) center bottom/cover;height:118vw}.setup img{display:none}} .windows{background:#fff7e6;color:#0b4c44;border:1px solid #0b4c44}.actions{gap:10px}.actions .btn{padding:14px 16px;font-size:16px}@media(max-width:500px){.actions .btn{font-size:14px;padding:12px 9px;gap:5px}}</style></head>
-<body><header><a class="logo" href="#"><img src="icon.png" alt="">Padutha <i>Theyaga</i></a><nav><a href="#studio">Studio</a><a href="#install">Installation</a><a href="https://github.com/gowthamrdyy/padutha-theyaga">GitHub</a></nav></header>
-<main><div class="hero"><div class="copy"><div class="te" lang="te">పాడుతా తీయగా</div><h1>Your voice.<br><i>Your song.</i></h1><p>Clone your voice with IndicF5 or sing a cover. Padutha Theyaga turns a short recording into a voice you can use right on your computer.</p>
-<div class="actions"><a class="btn" href="https://github.com/gowthamrdyy/padutha-theyaga/releases/download/v1.1.0/Padutha-Theyaga-arm64.dmg"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v13m-5-5 5 5 5-5M3 16v5h18v-5"/></svg>Download for Mac</a><a class="btn windows" href="https://github.com/gowthamrdyy/padutha-theyaga/releases/download/v1.1.0/Padutha-Theyaga-Windows-x64.zip">Windows preview ↓</a></div><small>v1.1.0 · Mac (Apple Silicon, macOS 14+) <br>Windows x64 preview · Python 3.12 required · <a href="#install">Setup guide</a></small></div></div>
-<div class="strip">Telugu <span>✦</span> Tamil <span>✦</span> Malayalam</div>
-<section id="studio" class="tour"><div><h2>Inside the <br><i>studio.</i></h2><div class="tabs"><button aria-pressed="true">Song cover</button><button aria-pressed="false">Text to speech</button><button aria-pressed="false">Library</button></div><p id="description">Choose a song and record your voice. Preview a 15-second section, adjust the vocal level against the music, then export the mix as WAV or MP3.</p></div><img id="view" src="studio.png" alt="Song cover controls in Padutha Theyaga"></section>
-<section class="setup" id="install"><div><h2>Before you <br><i>record.</i></h2><a href="https://github.com/gowthamrdyy/padutha-theyaga/releases/tag/v1.1.0">Release notes and checksum</a><img loading="lazy" src="console.webp" alt=""></div><div>
-<details><summary>Windows preview setup</summary><p>Install 64-bit Python 3.12 with the Python launcher, extract the ZIP and run Start.cmd. The first run downloads dependencies. Keep the console open while you use the local studio in your browser. CPU processing can be slow. Windows runtime testing is pending. <a href="https://github.com/gowthamrdyy/padutha-theyaga/blob/main/WINDOWS.md">Full instructions</a></p></details>
-<details open><summary>How do I install it on Mac?</summary><p>Open the DMG and drag Padutha Theyaga into Applications. This build is locally signed without Apple notarization. macOS may block it. Check the release checksum and only proceed if you trust the source.</p></details>
-<details open><summary>How do I clone my voice in 1.1.0?</summary><p>Get <a href="https://huggingface.co/ai4bharat/IndicF5">IndicF5 access</a> and a <a href="https://huggingface.co/settings/tokens">read token</a> authorized for that model. Enter the token in the app’s model panel. Record 5–10 seconds and type the exact words you spoke. Save the voice, then enter a new script in Telugu, Tamil or Malayalam.</p></details>
-<details><summary>Already installed?</summary><p>Quit the app and replace it in Applications or extract the new Windows ZIP into a fresh folder. Your saved voices stay on this computer. Earlier versions require a manual update.</p></details>
-<details open><summary>Which models should I download?</summary><p>Click Download models in the app. Choose covers and voice conversion (2.83 GB), speech (1.46 GB), or both (4.28 GB). Speech uses IndicF5. Keep about 10 GB free for installation and audio.</p></details>
-<details><summary>How do I get a closer voice match?</summary><p>For Telugu, record 5–10 seconds of clear Telugu speech and transcribe the sample exactly. For other languages, record 5–20 seconds in a quiet room without backing music. Try a solo singing sample for covers and clear speech for narration. For text, use native script and enter the words you recorded.</p></details>
-<details><summary>Where does my audio go?</summary><p>Models download from their publishers. Processing happens on your computer, and saved recordings stay in your local library. Only use authorized voices and audio. IndicF5 requires permission from the speaker.</p></details>
-</div></section></main><footer><a href="#" class="logo"><img src="icon.png" alt="">Padutha <i>Theyaga</i></a><a href="https://github.com/gowthamrdyy/padutha-theyaga">View source on GitHub</a></footer>
-<script>const buttons=document.querySelectorAll('button'),image=document.querySelector('#view'),text=document.querySelector('#description'),original=text.textContent;buttons.forEach((b,i)=>b.onclick=()=>{buttons.forEach(x=>x.setAttribute('aria-pressed',x===b));image.src=i===2?"library.png":i?'speech.png':'studio.png';image.alt=b.textContent+' controls in Padutha Theyaga';text.textContent=i===2?"Find your finished audio in the Library. Play it back or save a copy to your Mac.":i?'Select a language, type your script and choose a saved voice. Enter the exact transcript of the recording so IndicF5 can use your voice.':original})</script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PaperMic — Your words. Your voice.</title>
+<meta name="description" content="Turn Telugu, Tamil and Malayalam scripts into narration with your own voice. PaperMic is a free local text-to-speech studio for Mac and Windows.">
+<meta name="theme-color" content="#fff3dd">
+<meta property="og:title" content="PaperMic — Your words. Your voice."><meta property="og:description" content="Local text to speech in Telugu, Tamil and Malayalam."><meta property="og:image" content="https://papermic-studio.vercel.app/narrator.webp">
+<link rel="icon" href="logo.svg"><link rel="preload" href="serif.ttf" as="font" crossorigin><link rel="preload" href="italic.ttf" as="font" crossorigin>
+<link rel="stylesheet" href="paper.css"><script defer src="paper.js"></script>
+</head>
+<body id="home">
+<svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg">
+<symbol id="apple" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M17.1 12.8c0-2 1.1-3.6 2.8-4.6-1.1-1.6-2.7-2.3-4.3-2.3-1.8-.1-3.2 1-4.1 1-.9 0-2.2-1-3.8-.9C5 6 2.1 8.3 2.1 13c0 2.7 1 5.2 2.3 7.2 1 1.4 1.9 2.7 3.4 2.7 1.4 0 2-1 3.9-1s2.4 1 4 1 2.5-1.5 3.3-2.6c1-1.5 1.5-3.2 1.5-3.2s-3.4-1.2-3.4-4.3zM15.9 1c0 1.2-.6 2.5-1.4 3.3-.8.9-2 1.5-3.2 1.4-.2-1.2.4-2.5 1.2-3.3.8-.9 2.1-1.5 3.4-1.4z"/></symbol>
+<symbol id="win" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M2 3.9l8.3-1.1v8.4H2zm10-1.3L22 1v10.2H12zM2 13h8.3v8.1L2 20zm10 0h10v10l-10-1.6z"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></symbol>
+<symbol id="wave" viewBox="0 0 48 24"><path stroke-width="2.6" d="M2 10v4m5-8v12m5-15v18m5-13v8m5-6v4m5-10v16m5-18v20m5-15v10m5-8v6m4-4v2"/></symbol>
+</svg>
+<header><div class="wrap nav">
+<a class="brand" href="#home"><img src="logo.svg" width="44" height="44" alt="">Paper<i>Mic</i></a>
+<nav id="menu"><a href="#studio">Studio</a><a href="#guide">How it works</a><a href="#faq">FAQ</a></nav>
+<a class="repo" href="https://github.com/gowthamrdyy/PaperMic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 1a11 11 0 0 0-3.48 21.44c.55.1.75-.24.75-.53v-2.06c-3.06.67-3.71-1.28-3.71-1.28-.5-1.27-1.22-1.61-1.22-1.61-1-.69.08-.68.08-.68 1.1.08 1.69 1.13 1.69 1.13.98 1.68 2.58 1.2 3.21.92.1-.71.38-1.2.7-1.47-2.44-.28-5-1.22-5-5.44 0-1.2.43-2.19 1.13-2.96-.11-.28-.49-1.4.11-2.92 0 0 .93-.3 3.03 1.13a10.6 10.6 0 0 1 5.52 0c2.1-1.43 3.02-1.13 3.02-1.13.61 1.52.23 2.64.12 2.92a4.25 4.25 0 0 1 1.13 2.96c0 4.23-2.56 5.16-5 5.43.39.34.74 1.01.74 2.04v3.02c0 .3.2.64.75.53A11 11 0 0 0 12 1Z"/></svg>GitHub <svg><use href="#arrow"/></svg></a>
+<button id="toggle" aria-controls="menu" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M2 7h20M2 16h20"/></svg></button>
+</div></header>
+<main>
+<section class="wrap hero" id="download">
+<div class="intro">
+<div class="eyebrow"><svg><use href="#wave"/></svg>On-device text to speech</div>
+<h1>Your words.<br><i>Your voice.<svg viewBox="0 0 440 29" aria-hidden="true"><path fill="currentColor" stroke="none" d="M2 24Q171-12 428 10L400 11 438 16Q144 5 14 28l22-7Z"/></svg></i></h1>
+<p>Turn a short recording into narration in your own voice. Write in Telugu, Tamil or Malayalam and keep your audio on your computer.</p>
+<div class="downloads">
+<a class="cta" data-os="Mac" href="https://github.com/gowthamrdyy/PaperMic/releases/download/v1.2.0/PaperMic-arm64.dmg"><svg><use href="#apple"/></svg>Download for Mac</a>
+<a class="cta outline" data-os="Windows" href="https://github.com/gowthamrdyy/PaperMic/releases/download/v1.2.0/PaperMic-Windows-x64.zip"><svg><use href="#win"/></svg>Windows preview</a>
+</div>
+<div class="meta">Free &amp; open source <b>✦</b> v1.2.0 <b>✦</b> <a href="#install">Setup guide</a></div>
+</div>
+<img class="narrator" src="narrator.webp" width="1536" height="1024" fetchpriority="high" alt="Illustration of a narrator in headphones reading a script at a vintage microphone">
+</section>
+<section class="ribbon"><div class="wrap trio">
+<div><svg viewBox="0 0 40 40"><rect x="14" y="3" width="12" height="23" rx="6"/><path d="M9 18v2a11 11 0 0 0 22 0v-2M20 31v6m-6 0h12M4 15v8m32-8v8"/></svg><p>5–10 seconds<small>Record your voice once</small></p></div>
+<div><svg viewBox="0 0 40 40"><path d="M5 18v-5a15 15 0 0 1 30 0v5" transform="translate(0 5)"/><rect x="3" y="20" width="9" height="14" rx="4"/><rect x="28" y="20" width="9" height="14" rx="4"/><path d="M16 19v5m4-9v13m4-10v7"/></svg><p>Local playback<small>Listen before you export</small></p></div>
+<div><svg viewBox="0 0 40 40"><path d="M20 3v23m-8-8 8 8 8-8M4 23v9a4 4 0 0 0 4 4h24a4 4 0 0 0 4-4v-9"/></svg><p>WAV &amp; MP3<small>Keep a master or share a copy</small></p></div>
+</div></section>
+<section id="studio" class="wrap block">
+<div class="eyebrow center">Inside PaperMic</div>
+<h2>Write in <i>your language.</i></h2>
+<p class="center">Choose a script to see it in the studio. Generate the audio in the desktop app.</p>
+<div class="langs" role="group" aria-label="Example language"><button data-lang="te" aria-pressed="true">తెలుగు <span>Telugu</span></button><button data-lang="ta" aria-pressed="false">தமிழ் <span>Tamil</span></button><button data-lang="ml" aria-pressed="false">മലയാളം <span>Malayalam</span></button></div>
+<div class="sheet">
+<div class="topline"><div><b></b><b></b><b></b></div>PaperMic &nbsp; / &nbsp; Studio preview</div>
+<div class="sample">
+<div><div class="step"><b>1</b> Your script <small id="language">Telugu</small></div>
+<div class="paper"><p id="phrase" aria-live="polite" lang="te">వాన ఆగింది. కిటికీ తెరిస్తే తడి నేల వాసన గదంతా నిండింది.</p>
+<button id="copyText"><svg><use href="#copy"/></svg><span>Copy script</span></button></div></div>
+<div><div class="step"><b>2</b> Your voice </div><div class="rec"><svg><use href="#wave"/></svg><strong>Read a few lines aloud</strong><span>Use your recording and its exact transcript.</span></div></div>
+</div>
+<div class="sheetfoot"><span>Example script</span><a href="speech.png" id="expand">See the full app <svg><use href="#arrow"/></svg></a></div>
+</div>
+<dialog aria-label="PaperMic app screenshot"><button id="close">Close ×</button><img loading="lazy" src="speech.png" alt="PaperMic desktop studio with text to speech open"></dialog>
+</section>
+<section class="manual" id="guide"><div class="wrap steps block">
+<img src="desk.webp" width="1254" height="1254" loading="lazy" alt="Open notebook, pencil and headphones on a studio microphone">
+<div><div class="eyebrow">How it works</div><h2>Your first <i>take.</i></h2>
+<ol><li><h3>Set up the voice model</h3>Request <a href="https://huggingface.co/ai4bharat/IndicF5">IndicF5 access</a>. In PaperMic, open Download models and enter a <a href="https://huggingface.co/settings/tokens">read token</a> for the approved account.</li>
+<li><h3>Save a voice</h3>Record in a quiet room. Write down the exact words you said and save them with your voice in My voices.</li>
+<li><h3>Give it a new script</h3>Choose your language, type your new lines and select Generate speech. Your takes stay in Library.</li></ol></div>
+</div></section>
+<section id="faq" class="wrap block questions">
+<div><div class="eyebrow">Studio notes</div><h2>Before you <i>record.</i></h2></div>
+<div>
+<details id="install" open><summary>What do I need to install PaperMic?</summary>
+<p>On an Apple Silicon Mac with macOS 14 or newer, open the DMG and drag PaperMic into Applications. The app is locally signed and has no Apple notarization. macOS may block launch.</p>
+<p>The Windows x64 preview needs Python 3.12 x64. Extract the ZIP and run Start.cmd. Keep the console open. This build still needs testing on Windows.</p>
+<p>Allow about 10 GB of free space. The IndicF5 speech download is about 1.46 GB. <a href="https://github.com/gowthamrdyy/PaperMic/releases/tag/v1.2.0">Release notes and checksums</a></p></details>
+<details><summary>Do I need a subscription?</summary><p>PaperMic is free. A Hugging Face account and approval for IndicF5 are required for the initial speech model setup. After downloading it, you can generate speech offline.</p></details>
+<details><summary>Who can use my voice?</summary><p>Your recordings, voice profiles and exports stay on your computer. Use your own voice or get explicit permission from the speaker. Anyone with access to your local files may be able to use them.</p></details>
+<details><summary>Can I use it for singing?</summary><p>Song cover is available as a preview. Voice changer is in development. Both use an optional model pack, and the results can sound different from the voice you supply.</p></details>
+<details><summary>What happened to Padutha Theyaga?</summary><p>PaperMic is its new name. Quit the previous app and install PaperMic. It will reuse your existing local library, voice profiles and downloaded models.</p></details>
+</div></section>
+</main>
+<footer><div class="wrap"><a class="brand" href="#home"><img src="logo.svg" alt="" width="40" height="40">Paper<i>Mic</i></a><span>Made by <a href="https://github.com/gowthamrdyy">Gowtham</a></span><a href="#download">Download PaperMic ↑</a></div></footer>
+</body></html>
